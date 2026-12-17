@@ -1,0 +1,832 @@
+@use '../../styles/variables' as *;
+@use '../../styles/mixins' as *;
+
+$expo-ease: cubic-bezier(0.16, 1, 0.3, 1);
+
+.packages-page {
+  background-color: $bg-primary;
+  overflow-x: clip;
+}
+
+// ==========================================
+// 1. EDITORIAL HERO & FILTER TOOLBAR
+// ==========================================
+.pkg-hero {
+  padding-block: clamp(1.5rem, 3.8vw, 3.25rem) clamp(1.5rem, 3.5vw, 2.75rem);
+
+  &__container {
+    display: flex;
+    flex-direction: column;
+    gap: clamp(1.25rem, 3vw, 2.25rem);
+  }
+
+  &__top {
+    display: grid;
+    grid-template-columns: 1fr;
+    align-items: end;
+    gap: clamp(1rem, 2.8vw, 3rem);
+
+    @include respond-up(lg) {
+      grid-template-columns: minmax(0, 1.24fr) minmax(0, 0.76fr);
+    }
+  }
+
+  &__lead {
+    display: flex;
+    flex-direction: column;
+    align-items: flex-start;
+    min-width: 0;
+  }
+
+  &__eyebrow {
+    display: inline-flex;
+    align-items: center;
+    gap: 0.48rem;
+    padding: clamp(0.28rem, 0.9vw, 0.38rem) clamp(0.65rem, 1.8vw, 0.9rem);
+    border-radius: $radius-pill;
+    background-color: $color-primary-tint;
+    color: $color-primary;
+    font-family: $font-heading;
+    font-size: clamp(0.6rem, 1.1vw, 0.72rem);
+    font-weight: 700;
+    letter-spacing: 0.12em;
+    text-transform: uppercase;
+    margin-bottom: clamp(0.75rem, 1.8vw, 1.15rem);
+    max-width: 100%;
+  }
+
+  &__eyebrow-dot {
+    width: 6px;
+    height: 6px;
+    border-radius: 50%;
+    background-color: $color-accent;
+    flex-shrink: 0;
+  }
+
+  &__title {
+    display: flex;
+    flex-direction: column;
+    font-family: $font-heading;
+    font-weight: 800;
+    font-size: clamp(1.3rem, 4.2vw + 0.52rem, 3.55rem);
+    line-height: 1.07;
+    letter-spacing: -0.028em;
+    color: $color-primary;
+    width: 100%;
+  }
+
+  &__title-mask {
+    display: block;
+    overflow: hidden;
+    padding-bottom: 0.08em;
+  }
+
+  &__title-line {
+    display: block;
+
+    &--accent {
+      color: $color-accent;
+    }
+  }
+
+  &__subtitle {
+    font-size: $fs-body-lg;
+    line-height: 1.65;
+    color: $text-secondary;
+    max-width: 48ch;
+
+    @include respond-up(lg) {
+      padding-bottom: 0.25rem;
+    }
+  }
+
+  // Filter Toolbar
+  &__toolbar {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: center;
+    justify-content: space-between;
+    gap: 0.75rem 1rem;
+    padding-top: clamp(0.95rem, 2.2vw, 1.4rem);
+    border-top: 1px solid rgba($color-primary, 0.12);
+  }
+
+  &__filters {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: center;
+    gap: clamp(0.3rem, 0.8vw, 0.45rem);
+    padding: 0.28rem;
+    border-radius: clamp(14px, 2vw, $radius-pill);
+    background-color: $bg-surface;
+    border: 1px solid $border-light;
+    max-width: 100%;
+  }
+
+  &__filter-btn {
+    position: relative;
+    padding: clamp(0.4rem, 0.9vw, 0.55rem) clamp(0.65rem, 1.5vw, 1.1rem);
+    border-radius: $radius-pill;
+    font-family: $font-heading;
+    font-size: clamp(0.68rem, 1.05vw, 0.84rem);
+    font-weight: 600;
+    color: $text-secondary;
+    transition: color 0.3s $expo-ease;
+
+    &:hover {
+      color: $color-primary;
+    }
+
+    &--active {
+      color: #ffffff;
+
+      &:hover {
+        color: #ffffff;
+      }
+    }
+  }
+
+  &__filter-bg {
+    position: absolute;
+    inset: 0;
+    border-radius: inherit;
+    background-color: $color-primary;
+    z-index: 0;
+  }
+
+  &__filter-label {
+    position: relative;
+    z-index: 1;
+  }
+
+  &__count {
+    font-family: $font-heading;
+    font-size: $fs-xs;
+    font-weight: 600;
+    color: $text-secondary;
+  }
+}
+
+// ==========================================
+// 2. CATALOG GRID (1 -> 2 -> 3 Columns)
+// ==========================================
+.pkg-catalog {
+  background-color: $bg-surface;
+  padding-block: $section-py;
+  border-top: 1px solid rgba($color-primary, 0.08);
+
+  &__grid {
+    display: grid;
+    grid-template-columns: 1fr;
+    align-items: stretch;
+    gap: clamp(1rem, 2.2vw, 1.75rem);
+
+    @include respond-up(md) {
+      grid-template-columns: repeat(2, minmax(0, 1fr));
+    }
+
+    @include respond-up(xl) {
+      grid-template-columns: repeat(3, minmax(0, 1fr));
+    }
+  }
+}
+
+// Row-Locked Catalog Card (200px Safe)
+.catalog-card {
+  display: flex;
+  flex-direction: column;
+  height: 100%;
+  background-color: $bg-primary;
+  border: 1px solid $border-light;
+  border-radius: clamp(14px, 2vw, 20px);
+  overflow: hidden;
+  min-width: 0;
+  transition:
+    transform 0.45s $expo-ease,
+    box-shadow 0.45s $expo-ease,
+    border-color 0.45s $expo-ease,
+    background-color 0.45s $expo-ease;
+
+  &:hover {
+    transform: translateY(-5px);
+    background-color: $bg-surface;
+    border-color: rgba($color-primary, 0.22);
+    box-shadow: $shadow-lg;
+
+    .catalog-card__img {
+      transform: scale(1.06);
+    }
+  }
+
+  &__media {
+    position: relative;
+    width: 100%;
+    aspect-ratio: 16 / 10;
+    overflow: hidden;
+    background-color: $color-primary-tint;
+    cursor: pointer;
+    flex-shrink: 0;
+
+    @include micro-screen {
+      aspect-ratio: 4 / 3;
+    }
+  }
+
+  &__img {
+    width: 100%;
+    height: 100%;
+    object-fit: cover;
+    transition: transform 0.75s $expo-ease;
+  }
+
+  &__scrim {
+    position: absolute;
+    inset: 0;
+    background: linear-gradient(
+      to bottom,
+      rgba($bg-dark, 0.36) 0%,
+      transparent 48%
+    );
+    pointer-events: none;
+  }
+
+  &__top-meta {
+    position: absolute;
+    top: clamp(0.6rem, 1.5vw, 0.95rem);
+    left: clamp(0.6rem, 1.5vw, 0.95rem);
+    right: clamp(0.6rem, 1.5vw, 0.95rem);
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 0.35rem;
+  }
+
+  &__num {
+    font-family: $font-heading;
+    font-size: clamp(0.66rem, 1.1vw, 0.78rem);
+    font-weight: 800;
+    letter-spacing: 0.08em;
+    color: #ffffff;
+    text-shadow: 0 2px 8px rgba(0, 0, 0, 0.45);
+  }
+
+  &__badges {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: center;
+    justify-content: flex-end;
+    gap: 0.3rem;
+  }
+
+  &__badge {
+    padding: 0.24rem 0.65rem;
+    border-radius: $radius-pill;
+    font-family: $font-heading;
+    font-size: clamp(0.56rem, 0.95vw, 0.66rem);
+    font-weight: 700;
+    letter-spacing: 0.06em;
+    text-transform: uppercase;
+
+    &--dark {
+      background-color: rgba($bg-dark, 0.76);
+      backdrop-filter: blur(8px);
+      -webkit-backdrop-filter: blur(8px);
+      color: #ffffff;
+    }
+
+    &--light {
+      background-color: rgba($bg-surface, 0.94);
+      color: $color-primary;
+    }
+  }
+
+  // Row-Locked Grid Body so footer never shifts vertically across cards
+  &__body {
+    flex: 1;
+    display: grid;
+    grid-template-rows: auto auto 1fr auto auto;
+    padding: clamp(0.85rem, 2vw, 1.45rem);
+    min-width: 0;
+  }
+
+  &__route {
+    font-size: clamp(0.62rem, 0.95vw, 0.72rem);
+    font-weight: 700;
+    letter-spacing: 0.07em;
+    text-transform: uppercase;
+    color: $color-accent;
+    margin-bottom: 0.35rem;
+  }
+
+  &__title {
+    font-family: $font-heading;
+    font-weight: 700;
+    font-size: clamp(1.02rem, 1.35vw + 0.48rem, 1.3rem);
+    line-height: 1.25;
+    color: $color-primary;
+    margin-bottom: 0.5rem;
+  }
+
+  &__title-btn {
+    text-align: left;
+    color: inherit;
+    font-weight: inherit;
+    transition: color 0.25s $expo-ease;
+
+    &:hover {
+      color: $color-accent;
+    }
+  }
+
+  &__summary {
+    font-size: $fs-sm;
+    line-height: 1.6;
+    color: $text-secondary;
+    margin-bottom: 0.85rem;
+  }
+
+  &__chips {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 0.35rem;
+    margin-bottom: clamp(0.95rem, 2vw, 1.35rem);
+  }
+
+  &__chip {
+    padding: 0.22rem 0.58rem;
+    border-radius: $radius-sm;
+    background-color: $color-primary-tint;
+    color: $color-primary;
+    font-size: clamp(0.62rem, 0.9vw, 0.7rem);
+    font-weight: 600;
+  }
+
+  // Straight-Line Footer
+  &__footer {
+    padding-top: clamp(0.75rem, 1.6vw, 1rem);
+    border-top: 1px solid $border-light;
+    display: flex;
+    flex-direction: column;
+    align-items: stretch;
+    gap: 0.65rem;
+
+    @media (min-width: 300px) {
+      flex-direction: row;
+      align-items: center;
+      justify-content: space-between;
+      gap: 0.5rem;
+    }
+  }
+
+  &__price-box {
+    display: flex;
+    flex-direction: column;
+    min-width: 0;
+  }
+
+  &__price-label {
+    font-size: 0.64rem;
+    font-weight: 500;
+    color: $text-secondary;
+    line-height: 1.1;
+  }
+
+  &__price-row {
+    display: flex;
+    align-items: baseline;
+    gap: 0.22rem;
+    margin-top: 0.12rem;
+    flex-wrap: wrap;
+  }
+
+  &__price {
+    font-family: $font-heading;
+    font-weight: 800;
+    font-size: clamp(0.98rem, 1.25vw + 0.45rem, 1.24rem);
+    color: $color-primary;
+    line-height: 1.1;
+    white-space: nowrap;
+  }
+
+  &__per {
+    font-size: 0.68rem;
+    color: $text-secondary;
+    white-space: nowrap;
+  }
+
+  &__actions {
+    display: flex;
+    align-items: center;
+    gap: 0.4rem;
+    flex-shrink: 0;
+
+    @media (max-width: 299px) {
+      width: 100%;
+    }
+  }
+
+  &__btn {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    gap: 0.3rem;
+    padding: 0.5rem 0.85rem;
+    border-radius: $radius-pill;
+    font-family: $font-heading;
+    font-size: $fs-xs;
+    font-weight: 700;
+    white-space: nowrap;
+    transition:
+      background-color 0.3s $expo-ease,
+      color 0.3s $expo-ease,
+      border-color 0.3s $expo-ease,
+      transform 0.3s $expo-ease;
+
+    @media (max-width: 299px) {
+      flex: 1;
+    }
+
+    &--ghost {
+      border: 1.5px solid rgba($color-primary, 0.22);
+      background-color: $bg-surface;
+      color: $color-primary;
+
+      &:hover {
+        border-color: $color-primary;
+        background-color: $color-primary-tint;
+      }
+    }
+
+    &--primary {
+      background-color: $color-primary;
+      color: #ffffff;
+
+      &:hover {
+        background-color: $color-accent;
+        transform: translateY(-1px);
+      }
+    }
+  }
+}
+
+// Bottom Bespoke Banner
+.pkg-bespoke {
+  margin-top: clamp(2rem, 4.5vw, 3.5rem);
+  padding: clamp(1.25rem, 3.2vw, 2.5rem);
+  border-radius: clamp(16px, 2.2vw, 22px);
+  background-color: $bg-primary;
+  border: 1px solid $border-light;
+  display: flex;
+  flex-direction: column;
+  align-items: flex-start;
+  justify-content: space-between;
+  gap: clamp(1.1rem, 2.5vw, 2rem);
+
+  @include respond-up(lg) {
+    flex-direction: row;
+    align-items: center;
+  }
+
+  &__copy {
+    display: flex;
+    flex-direction: column;
+    gap: 0.35rem;
+    min-width: 0;
+  }
+
+  &__tag {
+    font-family: $font-heading;
+    font-size: clamp(0.62rem, 1vw, 0.72rem);
+    font-weight: 700;
+    letter-spacing: 0.14em;
+    text-transform: uppercase;
+    color: $color-accent;
+  }
+
+  &__title {
+    font-family: $font-heading;
+    font-weight: 800;
+    font-size: clamp(1.15rem, 2.2vw + 0.48rem, 1.85rem);
+    line-height: 1.2;
+    color: $color-primary;
+  }
+
+  &__sub {
+    font-size: $fs-body;
+    line-height: 1.55;
+    color: $text-secondary;
+    max-width: 52ch;
+  }
+
+  &__cta {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    gap: 0.45rem;
+    padding: clamp(0.68rem, 1.6vw, 0.9rem) clamp(1.15rem, 2.4vw, 1.75rem);
+    border-radius: $radius-pill;
+    background-color: $color-accent;
+    color: #ffffff;
+    font-family: $font-heading;
+    font-size: $fs-sm;
+    font-weight: 600;
+    flex-shrink: 0;
+    box-shadow: 0 10px 24px -6px rgba($color-accent, 0.4);
+    transition: background-color 0.3s $expo-ease, transform 0.3s $expo-ease;
+
+    @media (max-width: 289px) {
+      width: 100%;
+      white-space: normal;
+    }
+
+    &:hover {
+      background-color: $color-accent-hover;
+      transform: translateY(-2px);
+    }
+  }
+}
+
+// ==========================================
+// 3. QUICK ITINERARY MODAL (200px -> Desktop)
+// ==========================================
+.pkg-modal-wrap {
+  position: fixed;
+  inset: 0;
+  z-index: $z-modal;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  padding: clamp(0.45rem, 2.5vw, 1.5rem);
+}
+
+.pkg-modal-backdrop {
+  position: fixed;
+  inset: 0;
+  background-color: rgba($bg-dark, 0.65);
+  backdrop-filter: blur(4px);
+  -webkit-backdrop-filter: blur(4px);
+}
+
+.pkg-modal {
+  position: relative;
+  z-index: 1;
+  width: min(100%, 680px);
+  max-height: 90dvh;
+  display: flex;
+  flex-direction: column;
+  background-color: $bg-surface;
+  border-radius: clamp(14px, 2vw, 22px);
+  overflow: hidden;
+  box-shadow: $shadow-lg;
+
+  &__hero {
+    position: relative;
+    width: 100%;
+    min-height: clamp(150px, 26vw, 210px);
+    display: flex;
+    flex-direction: column;
+    justify-content: flex-end;
+    padding: clamp(0.85rem, 2.4vw, 1.5rem);
+    background-color: $bg-dark;
+    flex-shrink: 0;
+  }
+
+  &__img {
+    position: absolute;
+    inset: 0;
+    width: 100%;
+    height: 100%;
+    object-fit: cover;
+  }
+
+  &__scrim {
+    position: absolute;
+    inset: 0;
+    background: linear-gradient(
+      180deg,
+      rgba($bg-dark, 0.35) 0%,
+      rgba($bg-dark, 0.85) 100%
+    );
+  }
+
+  &__close {
+    position: absolute;
+    top: clamp(0.65rem, 1.8vw, 1rem);
+    right: clamp(0.65rem, 1.8vw, 1rem);
+    z-index: 2;
+    @include flex-center;
+    width: 32px;
+    height: 32px;
+    border-radius: 50%;
+    background-color: rgba($bg-dark, 0.72);
+    color: #ffffff;
+    font-size: 0.82rem;
+    font-weight: 700;
+    transition: background-color 0.25s $expo-ease;
+
+    &:hover {
+      background-color: $color-accent;
+    }
+  }
+
+  &__hero-meta {
+    position: relative;
+    z-index: 1;
+    display: flex;
+    flex-direction: column;
+    gap: 0.25rem;
+    color: #ffffff;
+  }
+
+  &__badge {
+    font-family: $font-heading;
+    font-size: clamp(0.58rem, 0.95vw, 0.68rem);
+    font-weight: 700;
+    letter-spacing: 0.1em;
+    text-transform: uppercase;
+    color: #ffd6c4;
+  }
+
+  &__title {
+    font-family: $font-heading;
+    font-weight: 800;
+    font-size: clamp(1.08rem, 2vw + 0.45rem, 1.65rem);
+    line-height: 1.18;
+    color: #ffffff;
+  }
+
+  &__route {
+    font-size: $fs-xs;
+    color: rgba(255, 255, 255, 0.84);
+  }
+
+  &__body {
+    flex: 1;
+    overflow-y: auto;
+    padding: clamp(0.95rem, 2.5vw, 1.65rem);
+    display: flex;
+    flex-direction: column;
+    gap: 1.35rem;
+  }
+
+  &__section {
+    display: flex;
+    flex-direction: column;
+    gap: 0.65rem;
+  }
+
+  &__heading {
+    font-family: $font-heading;
+    font-size: $fs-xs;
+    font-weight: 800;
+    letter-spacing: 0.12em;
+    text-transform: uppercase;
+    color: $color-accent;
+  }
+
+  &__days {
+    display: flex;
+    flex-direction: column;
+    border-top: 1px solid $border-light;
+  }
+
+  &__day {
+    display: flex;
+    flex-direction: column;
+    gap: 0.2rem;
+    padding-block: 0.65rem;
+    border-bottom: 1px solid $border-light;
+
+    @media (min-width: 360px) {
+      flex-direction: row;
+      align-items: baseline;
+      gap: 0.85rem;
+    }
+  }
+
+  &__day-num {
+    font-family: $font-heading;
+    font-size: $fs-xs;
+    font-weight: 800;
+    color: $color-primary;
+    flex-shrink: 0;
+    min-width: 52px;
+  }
+
+  &__day-text {
+    font-size: $fs-sm;
+    line-height: 1.5;
+    color: $text-secondary;
+  }
+
+  &__inclusions {
+    display: grid;
+    grid-template-columns: 1fr;
+    gap: 0.45rem;
+
+    @include respond-up(sm) {
+      grid-template-columns: repeat(2, minmax(0, 1fr));
+      gap: 0.55rem 1rem;
+    }
+
+    li {
+      position: relative;
+      padding-left: 1rem;
+      font-size: $fs-sm;
+      line-height: 1.48;
+      color: $text-primary;
+
+      &::before {
+        content: '✓';
+        position: absolute;
+        left: 0;
+        top: 0;
+        color: $color-accent;
+        font-weight: 700;
+      }
+    }
+  }
+
+  &__footer {
+    flex-shrink: 0;
+    padding: clamp(0.75rem, 2vw, 1.15rem) clamp(0.95rem, 2.5vw, 1.65rem);
+    border-top: 1px solid $border-light;
+    background-color: $bg-primary;
+    display: flex;
+    flex-wrap: wrap;
+    align-items: center;
+    justify-content: space-between;
+    gap: 0.75rem;
+  }
+
+  &__price {
+    display: flex;
+    flex-direction: column;
+  }
+
+  &__price-label {
+    font-size: 0.65rem;
+    color: $text-secondary;
+  }
+
+  &__price-val {
+    font-family: $font-heading;
+    font-weight: 800;
+    font-size: clamp(1.05rem, 1.6vw + 0.45rem, 1.35rem);
+    color: $color-primary;
+
+    small {
+      font-size: 0.72rem;
+      font-weight: 500;
+      color: $text-secondary;
+    }
+  }
+
+  &__footer-btns {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: center;
+    gap: 0.5rem;
+
+    @media (max-width: 320px) {
+      width: 100%;
+    }
+  }
+
+  &__btn {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    gap: 0.4rem;
+    padding: 0.58rem 1.15rem;
+    border-radius: $radius-pill;
+    font-family: $font-heading;
+    font-size: $fs-xs;
+    font-weight: 700;
+    transition: background-color 0.25s $expo-ease, transform 0.25s $expo-ease;
+
+    @media (max-width: 320px) {
+      flex: 1;
+    }
+
+    &--ghost {
+      border: 1.5px solid rgba($color-primary, 0.22);
+      background-color: $bg-surface;
+      color: $color-primary;
+
+      &:hover {
+        border-color: $color-primary;
+      }
+    }
+
+    &--primary {
+      background-color: $color-accent;
+      color: #ffffff;
+
+      &:hover {
+        background-color: $color-accent-hover;
+        transform: translateY(-1px);
+      }
+    }
+  }
+}

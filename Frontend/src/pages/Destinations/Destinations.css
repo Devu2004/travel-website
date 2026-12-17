@@ -1,0 +1,688 @@
+@charset "UTF-8";
+.destinations-page {
+  background-color: #faf9f6;
+  overflow-x: clip;
+}
+
+.dest-hero {
+  padding-block: clamp(1.5rem, 3.8vw, 3.25rem) clamp(1.5rem, 3.5vw, 2.75rem);
+}
+.dest-hero__container {
+  display: flex;
+  flex-direction: column;
+  gap: clamp(1.25rem, 3vw, 2.25rem);
+}
+.dest-hero__top {
+  display: grid;
+  grid-template-columns: 1fr;
+  align-items: end;
+  gap: clamp(1rem, 2.8vw, 3rem);
+}
+@media (min-width: 1024px) {
+  .dest-hero__top {
+    grid-template-columns: minmax(0, 1.24fr) minmax(0, 0.76fr);
+  }
+}
+.dest-hero__lead {
+  display: flex;
+  flex-direction: column;
+  align-items: flex-start;
+  min-width: 0;
+}
+.dest-hero__eyebrow {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.48rem;
+  padding: clamp(0.28rem, 0.9vw, 0.38rem) clamp(0.65rem, 1.8vw, 0.9rem);
+  border-radius: 9999px;
+  background-color: #ebf4f6;
+  color: #0b3b49;
+  font-family: "Plus Jakarta Sans", -apple-system, BlinkMacSystemFont, sans-serif;
+  font-size: clamp(0.6rem, 1.1vw, 0.72rem);
+  font-weight: 700;
+  letter-spacing: 0.12em;
+  text-transform: uppercase;
+  margin-bottom: clamp(0.75rem, 1.8vw, 1.15rem);
+  max-width: 100%;
+}
+.dest-hero__eyebrow-dot {
+  width: 6px;
+  height: 6px;
+  border-radius: 50%;
+  background-color: #e05a2b;
+  flex-shrink: 0;
+}
+.dest-hero__title {
+  display: flex;
+  flex-direction: column;
+  font-family: "Plus Jakarta Sans", -apple-system, BlinkMacSystemFont, sans-serif;
+  font-weight: 800;
+  font-size: clamp(1.3rem, 4.2vw + 0.52rem, 3.55rem);
+  line-height: 1.07;
+  letter-spacing: -0.028em;
+  color: #0b3b49;
+  width: 100%;
+}
+.dest-hero__title-mask {
+  display: block;
+  overflow: hidden;
+  padding-bottom: 0.08em;
+}
+.dest-hero__title-line {
+  display: block;
+}
+.dest-hero__title-line--accent {
+  color: #e05a2b;
+}
+.dest-hero__subtitle {
+  font-size: clamp(0.9rem, 0.8vw + 0.65rem, 1.125rem);
+  line-height: 1.65;
+  color: #4b5563;
+  max-width: 48ch;
+}
+@media (min-width: 1024px) {
+  .dest-hero__subtitle {
+    padding-bottom: 0.25rem;
+  }
+}
+.dest-hero__toolbar {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: space-between;
+  gap: 0.75rem 1rem;
+  padding-top: clamp(0.95rem, 2.2vw, 1.4rem);
+  border-top: 1px solid rgba(11, 59, 73, 0.12);
+}
+.dest-hero__filters {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: clamp(0.3rem, 0.8vw, 0.45rem);
+  padding: 0.28rem;
+  border-radius: clamp(14px, 2vw, 9999px);
+  background-color: #ffffff;
+  border: 1px solid #e5e7eb;
+  max-width: 100%;
+}
+.dest-hero__filter-btn {
+  position: relative;
+  padding: clamp(0.4rem, 0.9vw, 0.55rem) clamp(0.65rem, 1.5vw, 1.15rem);
+  border-radius: 9999px;
+  font-family: "Plus Jakarta Sans", -apple-system, BlinkMacSystemFont, sans-serif;
+  font-size: clamp(0.68rem, 1.05vw, 0.84rem);
+  font-weight: 600;
+  color: #4b5563;
+  transition: color 0.3s cubic-bezier(0.16, 1, 0.3, 1);
+}
+.dest-hero__filter-btn:hover {
+  color: #0b3b49;
+}
+.dest-hero__filter-btn--active {
+  color: #ffffff;
+}
+.dest-hero__filter-btn--active:hover {
+  color: #ffffff;
+}
+.dest-hero__filter-bg {
+  position: absolute;
+  inset: 0;
+  border-radius: inherit;
+  background-color: #0b3b49;
+  z-index: 0;
+}
+.dest-hero__filter-label {
+  position: relative;
+  z-index: 1;
+}
+.dest-hero__count {
+  font-family: "Plus Jakarta Sans", -apple-system, BlinkMacSystemFont, sans-serif;
+  font-size: clamp(0.68rem, 0.25vw + 0.55rem, 0.75rem);
+  font-weight: 600;
+  color: #4b5563;
+}
+
+.dest-atlas {
+  background-color: #ffffff;
+  padding-block: clamp(2.5rem, 5.5vw, 5rem);
+  border-top: 1px solid rgba(11, 59, 73, 0.08);
+}
+.dest-atlas__grid {
+  display: grid;
+  grid-template-columns: 1fr;
+  align-items: stretch;
+  gap: clamp(1rem, 2.2vw, 1.75rem);
+}
+@media (min-width: 768px) {
+  .dest-atlas__grid {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+  }
+}
+@media (min-width: 1280px) {
+  .dest-atlas__grid {
+    grid-template-columns: repeat(3, minmax(0, 1fr));
+  }
+}
+
+.atlas-card {
+  display: flex;
+  flex-direction: column;
+  height: 100%;
+  background-color: #faf9f6;
+  border: 1px solid #e5e7eb;
+  border-radius: clamp(14px, 2vw, 20px);
+  overflow: hidden;
+  min-width: 0;
+  transition: transform 0.45s cubic-bezier(0.16, 1, 0.3, 1), box-shadow 0.45s cubic-bezier(0.16, 1, 0.3, 1), border-color 0.45s cubic-bezier(0.16, 1, 0.3, 1), background-color 0.45s cubic-bezier(0.16, 1, 0.3, 1);
+}
+.atlas-card:hover {
+  transform: translateY(-5px);
+  background-color: #ffffff;
+  border-color: rgba(11, 59, 73, 0.22);
+  box-shadow: 0 20px 40px -10px rgba(11, 59, 73, 0.16);
+}
+.atlas-card:hover .atlas-card__img {
+  transform: scale(1.06);
+}
+.atlas-card:hover .atlas-card__btn {
+  background-color: #e05a2b;
+  border-color: #e05a2b;
+  color: #ffffff;
+}
+.atlas-card:hover .atlas-card__btn-arrow {
+  transform: translate(2px, -2px);
+}
+.atlas-card__media {
+  position: relative;
+  width: 100%;
+  aspect-ratio: 16/10;
+  overflow: hidden;
+  background-color: #ebf4f6;
+  cursor: pointer;
+  flex-shrink: 0;
+}
+@media (max-width: 359px) {
+  .atlas-card__media {
+    aspect-ratio: 4/3;
+  }
+}
+.atlas-card__img {
+  width: 100%;
+  height: 100%;
+  -o-object-fit: cover;
+     object-fit: cover;
+  transition: transform 0.75s cubic-bezier(0.16, 1, 0.3, 1);
+}
+.atlas-card__scrim {
+  position: absolute;
+  inset: 0;
+  background: linear-gradient(to bottom, rgba(7, 38, 48, 0.36) 0%, transparent 48%);
+  pointer-events: none;
+}
+.atlas-card__top-meta {
+  position: absolute;
+  top: clamp(0.6rem, 1.5vw, 0.95rem);
+  left: clamp(0.6rem, 1.5vw, 0.95rem);
+  right: clamp(0.6rem, 1.5vw, 0.95rem);
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 0.35rem;
+}
+.atlas-card__num {
+  font-family: "Plus Jakarta Sans", -apple-system, BlinkMacSystemFont, sans-serif;
+  font-size: clamp(0.66rem, 1.1vw, 0.78rem);
+  font-weight: 800;
+  letter-spacing: 0.08em;
+  color: #ffffff;
+  text-shadow: 0 2px 8px rgba(0, 0, 0, 0.45);
+}
+.atlas-card__badges {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: flex-end;
+  gap: 0.3rem;
+}
+.atlas-card__badge {
+  padding: 0.24rem 0.65rem;
+  border-radius: 9999px;
+  font-family: "Plus Jakarta Sans", -apple-system, BlinkMacSystemFont, sans-serif;
+  font-size: clamp(0.56rem, 0.95vw, 0.66rem);
+  font-weight: 700;
+  letter-spacing: 0.06em;
+  text-transform: uppercase;
+}
+.atlas-card__badge--dark {
+  background-color: rgba(7, 38, 48, 0.76);
+  backdrop-filter: blur(8px);
+  -webkit-backdrop-filter: blur(8px);
+  color: #ffffff;
+}
+.atlas-card__badge--light {
+  background-color: rgba(255, 255, 255, 0.94);
+  color: #0b3b49;
+}
+.atlas-card__body {
+  flex: 1;
+  display: grid;
+  grid-template-rows: auto auto 1fr auto;
+  padding: clamp(0.85rem, 2vw, 1.45rem);
+  min-width: 0;
+}
+.atlas-card__subregion {
+  font-size: clamp(0.62rem, 0.95vw, 0.72rem);
+  font-weight: 700;
+  letter-spacing: 0.07em;
+  text-transform: uppercase;
+  color: #e05a2b;
+  margin-bottom: 0.35rem;
+}
+.atlas-card__title {
+  font-family: "Plus Jakarta Sans", -apple-system, BlinkMacSystemFont, sans-serif;
+  font-weight: 700;
+  font-size: clamp(1.04rem, 1.35vw + 0.48rem, 1.32rem);
+  line-height: 1.25;
+  color: #0b3b49;
+  margin-bottom: 0.5rem;
+}
+.atlas-card__title-btn {
+  text-align: left;
+  color: inherit;
+  font-weight: inherit;
+  transition: color 0.25s cubic-bezier(0.16, 1, 0.3, 1);
+}
+.atlas-card__title-btn:hover {
+  color: #e05a2b;
+}
+.atlas-card__summary {
+  font-size: clamp(0.75rem, 0.35vw + 0.6rem, 0.875rem);
+  line-height: 1.6;
+  color: #4b5563;
+  margin-bottom: clamp(0.95rem, 2vw, 1.35rem);
+}
+.atlas-card__footer {
+  padding-top: clamp(0.75rem, 1.6vw, 1rem);
+  border-top: 1px solid #e5e7eb;
+  display: flex;
+  flex-direction: column;
+  align-items: stretch;
+  gap: 0.65rem;
+}
+@media (min-width: 280px) {
+  .atlas-card__footer {
+    flex-direction: row;
+    align-items: center;
+    justify-content: space-between;
+    gap: 0.5rem;
+  }
+}
+.atlas-card__price-box {
+  display: flex;
+  flex-direction: column;
+  min-width: 0;
+}
+.atlas-card__price-label {
+  font-size: 0.64rem;
+  font-weight: 500;
+  color: #4b5563;
+  line-height: 1.1;
+}
+.atlas-card__price {
+  font-family: "Plus Jakarta Sans", -apple-system, BlinkMacSystemFont, sans-serif;
+  font-weight: 800;
+  font-size: clamp(0.98rem, 1.25vw + 0.45rem, 1.24rem);
+  color: #0b3b49;
+  line-height: 1.15;
+  margin-top: 0.12rem;
+  white-space: nowrap;
+}
+.atlas-card__btn {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 0.35rem;
+  flex-shrink: 0;
+  padding: 0.52rem 0.95rem;
+  border-radius: 9999px;
+  border: 1.5px solid rgba(11, 59, 73, 0.22);
+  background-color: #ffffff;
+  color: #0b3b49;
+  font-family: "Plus Jakarta Sans", -apple-system, BlinkMacSystemFont, sans-serif;
+  font-size: clamp(0.68rem, 0.25vw + 0.55rem, 0.75rem);
+  font-weight: 700;
+  white-space: nowrap;
+  transition: background-color 0.3s cubic-bezier(0.16, 1, 0.3, 1), color 0.3s cubic-bezier(0.16, 1, 0.3, 1), border-color 0.3s cubic-bezier(0.16, 1, 0.3, 1);
+}
+@media (max-width: 279px) {
+  .atlas-card__btn {
+    width: 100%;
+  }
+}
+.atlas-card__btn-arrow {
+  transition: transform 0.3s cubic-bezier(0.16, 1, 0.3, 1);
+}
+
+.dest-banner {
+  margin-top: clamp(2rem, 4.5vw, 3.5rem);
+  padding: clamp(1.25rem, 3.2vw, 2.5rem);
+  border-radius: clamp(16px, 2.2vw, 22px);
+  background-color: #faf9f6;
+  border: 1px solid #e5e7eb;
+  display: flex;
+  flex-direction: column;
+  align-items: flex-start;
+  justify-content: space-between;
+  gap: clamp(1.1rem, 2.5vw, 2rem);
+}
+@media (min-width: 1024px) {
+  .dest-banner {
+    flex-direction: row;
+    align-items: center;
+  }
+}
+.dest-banner__copy {
+  display: flex;
+  flex-direction: column;
+  gap: 0.35rem;
+  min-width: 0;
+}
+.dest-banner__tag {
+  font-family: "Plus Jakarta Sans", -apple-system, BlinkMacSystemFont, sans-serif;
+  font-size: clamp(0.62rem, 1vw, 0.72rem);
+  font-weight: 700;
+  letter-spacing: 0.14em;
+  text-transform: uppercase;
+  color: #e05a2b;
+}
+.dest-banner__title {
+  font-family: "Plus Jakarta Sans", -apple-system, BlinkMacSystemFont, sans-serif;
+  font-weight: 800;
+  font-size: clamp(1.15rem, 2.2vw + 0.48rem, 1.85rem);
+  line-height: 1.2;
+  color: #0b3b49;
+}
+.dest-banner__sub {
+  font-size: clamp(0.82rem, 0.5vw + 0.65rem, 1rem);
+  line-height: 1.55;
+  color: #4b5563;
+  max-width: 52ch;
+}
+.dest-banner__actions {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: clamp(0.55rem, 1.4vw, 0.85rem);
+  width: 100%;
+}
+@media (min-width: 1024px) {
+  .dest-banner__actions {
+    width: auto;
+    flex-shrink: 0;
+  }
+}
+.dest-banner__btn {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 0.45rem;
+  padding: clamp(0.68rem, 1.6vw, 0.9rem) clamp(1.15rem, 2.4vw, 1.65rem);
+  border-radius: 9999px;
+  font-family: "Plus Jakarta Sans", -apple-system, BlinkMacSystemFont, sans-serif;
+  font-size: clamp(0.75rem, 0.35vw + 0.6rem, 0.875rem);
+  font-weight: 600;
+  transition: background-color 0.3s cubic-bezier(0.16, 1, 0.3, 1), border-color 0.3s cubic-bezier(0.16, 1, 0.3, 1), transform 0.3s cubic-bezier(0.16, 1, 0.3, 1);
+}
+@media (max-width: 289px) {
+  .dest-banner__btn {
+    width: 100%;
+    white-space: normal;
+  }
+}
+.dest-banner__btn--primary {
+  background-color: #e05a2b;
+  color: #ffffff;
+  box-shadow: 0 10px 24px -6px rgba(224, 90, 43, 0.4);
+}
+.dest-banner__btn--primary:hover {
+  background-color: #c94a1e;
+  transform: translateY(-2px);
+}
+.dest-banner__btn--outline {
+  border: 1.5px solid rgba(11, 59, 73, 0.22);
+  background-color: #ffffff;
+  color: #0b3b49;
+}
+.dest-banner__btn--outline:hover {
+  border-color: #0b3b49;
+  background-color: #ebf4f6;
+  transform: translateY(-2px);
+}
+
+.dest-modal-wrap {
+  position: fixed;
+  inset: 0;
+  z-index: 300;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  padding: clamp(0.45rem, 2.5vw, 1.5rem);
+}
+
+.dest-modal-backdrop {
+  position: fixed;
+  inset: 0;
+  background-color: rgba(7, 38, 48, 0.65);
+  backdrop-filter: blur(4px);
+  -webkit-backdrop-filter: blur(4px);
+}
+
+.dest-modal {
+  position: relative;
+  z-index: 1;
+  width: min(100%, 660px);
+  max-height: 90dvh;
+  display: flex;
+  flex-direction: column;
+  background-color: #ffffff;
+  border-radius: clamp(14px, 2vw, 22px);
+  overflow: hidden;
+  box-shadow: 0 20px 40px -10px rgba(11, 59, 73, 0.16);
+}
+.dest-modal__hero {
+  position: relative;
+  width: 100%;
+  min-height: clamp(150px, 26vw, 210px);
+  display: flex;
+  flex-direction: column;
+  justify-content: flex-end;
+  padding: clamp(0.85rem, 2.4vw, 1.5rem);
+  background-color: #072630;
+  flex-shrink: 0;
+}
+.dest-modal__img {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  -o-object-fit: cover;
+     object-fit: cover;
+}
+.dest-modal__scrim {
+  position: absolute;
+  inset: 0;
+  background: linear-gradient(180deg, rgba(7, 38, 48, 0.35) 0%, rgba(7, 38, 48, 0.85) 100%);
+}
+.dest-modal__close {
+  position: absolute;
+  top: clamp(0.65rem, 1.8vw, 1rem);
+  right: clamp(0.65rem, 1.8vw, 1rem);
+  z-index: 2;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  width: 32px;
+  height: 32px;
+  border-radius: 50%;
+  background-color: rgba(7, 38, 48, 0.72);
+  color: #ffffff;
+  font-size: 0.82rem;
+  font-weight: 700;
+  transition: background-color 0.25s cubic-bezier(0.16, 1, 0.3, 1);
+}
+.dest-modal__close:hover {
+  background-color: #e05a2b;
+}
+.dest-modal__hero-meta {
+  position: relative;
+  z-index: 1;
+  display: flex;
+  flex-direction: column;
+  gap: 0.22rem;
+  color: #ffffff;
+}
+.dest-modal__badge {
+  font-family: "Plus Jakarta Sans", -apple-system, BlinkMacSystemFont, sans-serif;
+  font-size: clamp(0.58rem, 0.95vw, 0.68rem);
+  font-weight: 700;
+  letter-spacing: 0.1em;
+  text-transform: uppercase;
+  color: #ffd6c4;
+}
+.dest-modal__title {
+  font-family: "Plus Jakarta Sans", -apple-system, BlinkMacSystemFont, sans-serif;
+  font-weight: 800;
+  font-size: clamp(1.12rem, 2vw + 0.45rem, 1.7rem);
+  line-height: 1.18;
+  color: #ffffff;
+}
+.dest-modal__body {
+  flex: 1;
+  overflow-y: auto;
+  padding: clamp(0.95rem, 2.5vw, 1.65rem);
+  display: flex;
+  flex-direction: column;
+  gap: 1.25rem;
+}
+.dest-modal__facts {
+  display: grid;
+  grid-template-columns: 1fr;
+  gap: 0.55rem;
+  padding: clamp(0.65rem, 1.6vw, 0.95rem);
+  border-radius: 12px;
+  background-color: #faf9f6;
+  border: 1px solid #e5e7eb;
+}
+@media (min-width: 320px) {
+  .dest-modal__facts {
+    grid-template-columns: repeat(3, minmax(0, 1fr));
+    gap: 0.75rem;
+  }
+}
+.dest-modal__fact {
+  display: flex;
+  flex-direction: column;
+  gap: 0.12rem;
+  min-width: 0;
+}
+.dest-modal__fact-label {
+  font-size: 0.62rem;
+  font-weight: 600;
+  letter-spacing: 0.08em;
+  text-transform: uppercase;
+  color: #4b5563;
+}
+.dest-modal__fact-val {
+  font-family: "Plus Jakarta Sans", -apple-system, BlinkMacSystemFont, sans-serif;
+  font-size: clamp(0.82rem, 1.1vw, 0.96rem);
+  font-weight: 700;
+  color: #0b3b49;
+}
+.dest-modal__section {
+  display: flex;
+  flex-direction: column;
+  gap: 0.55rem;
+}
+.dest-modal__heading {
+  font-family: "Plus Jakarta Sans", -apple-system, BlinkMacSystemFont, sans-serif;
+  font-size: clamp(0.68rem, 0.25vw + 0.55rem, 0.75rem);
+  font-weight: 800;
+  letter-spacing: 0.12em;
+  text-transform: uppercase;
+  color: #e05a2b;
+}
+.dest-modal__overview {
+  font-size: clamp(0.75rem, 0.35vw + 0.6rem, 0.875rem);
+  line-height: 1.65;
+  color: #4b5563;
+}
+.dest-modal__experiences {
+  display: grid;
+  grid-template-columns: 1fr;
+  gap: 0.5rem;
+}
+@media (min-width: 480px) {
+  .dest-modal__experiences {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    gap: 0.6rem 1rem;
+  }
+}
+.dest-modal__experiences li {
+  position: relative;
+  padding-left: 1rem;
+  font-size: clamp(0.75rem, 0.35vw + 0.6rem, 0.875rem);
+  line-height: 1.5;
+  color: #111827;
+}
+.dest-modal__experiences li::before {
+  content: "•";
+  position: absolute;
+  left: 0;
+  top: 0;
+  color: #e05a2b;
+  font-weight: 800;
+}
+.dest-modal__footer {
+  flex-shrink: 0;
+  padding: clamp(0.75rem, 2vw, 1.15rem) clamp(0.95rem, 2.5vw, 1.65rem);
+  border-top: 1px solid #e5e7eb;
+  background-color: #faf9f6;
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: flex-end;
+  gap: 0.6rem;
+}
+.dest-modal__btn {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 0.4rem;
+  padding: 0.6rem 1.2rem;
+  border-radius: 9999px;
+  font-family: "Plus Jakarta Sans", -apple-system, BlinkMacSystemFont, sans-serif;
+  font-size: clamp(0.68rem, 0.25vw + 0.55rem, 0.75rem);
+  font-weight: 700;
+  transition: background-color 0.25s cubic-bezier(0.16, 1, 0.3, 1), transform 0.25s cubic-bezier(0.16, 1, 0.3, 1);
+}
+@media (max-width: 320px) {
+  .dest-modal__btn {
+    width: 100%;
+  }
+}
+.dest-modal__btn--ghost {
+  border: 1.5px solid rgba(11, 59, 73, 0.22);
+  background-color: #ffffff;
+  color: #0b3b49;
+}
+.dest-modal__btn--ghost:hover {
+  border-color: #0b3b49;
+}
+.dest-modal__btn--primary {
+  background-color: #e05a2b;
+  color: #ffffff;
+}
+.dest-modal__btn--primary:hover {
+  background-color: #c94a1e;
+  transform: translateY(-1px);
+}/*# sourceMappingURL=Destinations.css.map */

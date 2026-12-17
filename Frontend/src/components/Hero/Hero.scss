@@ -1,0 +1,425 @@
+@use '../../styles/variables' as *;
+@use '../../styles/mixins' as *;
+
+$expo-ease: cubic-bezier(0.16, 1, 0.3, 1);
+
+.hero {
+  position: relative;
+  width: 100%;
+  // Single-viewport lock across mobile (200px+) and desktop
+  height: calc(100svh - 58px);
+  min-height: 470px;
+  max-height: 860px;
+  display: flex;
+  flex-direction: column;
+  background-color: $bg-dark;
+  overflow: hidden;
+
+  @include respond-up(lg) {
+    height: calc(100dvh - 76px);
+    min-height: 580px;
+    max-height: 980px;
+  }
+
+  // ==========================================
+  // FULL-SCREEN EDGE-TO-EDGE SCENERY LAYER
+  // ==========================================
+  &__backdrop {
+    position: absolute;
+    inset: 0;
+    width: 100%;
+    height: 100%;
+    z-index: 0;
+    pointer-events: none;
+    will-change: transform;
+  }
+
+  &__bg-img {
+    position: absolute;
+    inset: 0;
+    width: 100%;
+    height: 100%;
+    object-fit: cover;
+    object-position: center;
+  }
+
+  // Clean directional gradient so scenery stays vivid while text stays crisp
+  &__scrim {
+    position: absolute;
+    inset: 0;
+    background:
+      linear-gradient(
+        180deg,
+        rgba($bg-dark, 0.52) 0%,
+        rgba($bg-dark, 0.22) 44%,
+        rgba($bg-dark, 0.84) 100%
+      ),
+      linear-gradient(
+        90deg,
+        rgba($bg-dark, 0.58) 0%,
+        rgba($bg-dark, 0.14) 65%,
+        transparent 100%
+      );
+  }
+
+  // ==========================================
+  // SPACIOUS CONTAINER OVERLAY (200px -> Desktop)
+  // ==========================================
+  &__inner {
+    position: relative;
+    z-index: $z-base;
+    flex: 1;
+    display: flex;
+    flex-direction: column;
+    justify-content: space-between;
+    gap: clamp(0.65rem, 2vh, 2.25rem);
+    padding-block: clamp(0.75rem, 2.2vh, 2.15rem) clamp(0.85rem, 2.4vh, 2.25rem);
+    min-height: 0;
+  }
+
+  // ==========================================
+  // TOP BAR (Minimal on Mobile, Glass Pill on Desktop)
+  // ==========================================
+  &__topbar {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: center;
+    justify-content: space-between;
+    gap: 0.5rem;
+    flex-shrink: 0;
+  }
+
+  &__eyebrow {
+    display: inline-flex;
+    align-items: center;
+    gap: 0.45rem;
+    color: rgba(255, 255, 255, 0.92);
+    font-family: $font-heading;
+    font-size: clamp(0.56rem, 1.1vw, 0.72rem);
+    font-weight: 600;
+    letter-spacing: 0.1em;
+    text-transform: uppercase;
+    max-width: 100%;
+
+    // Upgrade to glass pill only from tablet/desktop upward so mobile stays uncluttered
+    @include respond-up(md) {
+      padding: 0.42rem 1rem;
+      border-radius: $radius-pill;
+      background-color: rgba(255, 255, 255, 0.14);
+      border: 1px solid rgba(255, 255, 255, 0.22);
+      backdrop-filter: blur(10px);
+      -webkit-backdrop-filter: blur(10px);
+      color: #ffffff;
+    }
+  }
+
+  &__eyebrow-dot {
+    width: 6px;
+    height: 6px;
+    border-radius: 50%;
+    background-color: $color-accent;
+    flex-shrink: 0;
+  }
+
+  &__rating-pill {
+    display: none;
+
+    @include respond-up(md) {
+      display: inline-flex;
+      align-items: center;
+      gap: 0.45rem;
+      padding: 0.42rem 1rem;
+      border-radius: $radius-pill;
+      background-color: rgba($bg-dark, 0.48);
+      border: 1px solid rgba(255, 255, 255, 0.18);
+      backdrop-filter: blur(10px);
+      -webkit-backdrop-filter: blur(10px);
+      color: rgba(255, 255, 255, 0.94);
+      font-family: $font-heading;
+      font-size: $fs-xs;
+      font-weight: 600;
+    }
+  }
+
+  &__rating-star {
+    color: $color-gold;
+  }
+
+  // ==========================================
+  // CENTERPIECE HEADLINE & COMPACT CTAs
+  // ==========================================
+  &__body {
+    display: flex;
+    flex-direction: column;
+    align-items: flex-start;
+    max-width: 740px;
+    margin-block: auto;
+    min-width: 0;
+  }
+
+  &__title {
+    display: flex;
+    flex-direction: column;
+    font-family: $font-heading;
+    font-weight: 800;
+    // Scales cleanly from 200px (1.3rem) up to commanding desktop display (4.35rem)
+    font-size: clamp(1.3rem, min(5.4vw + 0.45rem, 5.8vh), 4.35rem);
+    line-height: 1.06;
+    letter-spacing: -0.025em;
+    color: #ffffff;
+    margin-bottom: clamp(0.55rem, 1.6vh, 1.35rem);
+    width: 100%;
+  }
+
+  &__title-mask {
+    display: block;
+    overflow: hidden;
+    padding-bottom: 0.07em;
+  }
+
+  &__title-line {
+    display: block;
+
+    &--highlight {
+      color: #ffd6c4;
+    }
+  }
+
+  &__subtitle {
+    font-size: clamp(0.75rem, 0.7vw + 0.54rem, 1.1rem);
+    line-height: 1.52;
+    color: rgba(255, 255, 255, 0.86);
+    max-width: 52ch;
+    margin-bottom: clamp(0.85rem, 2.2vh, 1.85rem);
+
+    @include respond-up(md) {
+      line-height: 1.65;
+    }
+  }
+
+  // Side-by-side compact CTA row on mobile (290px+), stacked only on micro-screens (<290px)
+  &__actions {
+    display: grid;
+    grid-template-columns: 1fr;
+    gap: 0.45rem;
+    width: 100%;
+
+    @media (min-width: 290px) {
+      grid-template-columns: repeat(2, minmax(0, 1fr));
+      gap: 0.55rem;
+    }
+
+    @include respond-up(md) {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      width: auto;
+      gap: 0.95rem;
+    }
+  }
+
+  &__btn {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    gap: 0.35rem;
+    padding: clamp(0.52rem, 1.3vh, 0.9rem) clamp(0.65rem, 2.2vw, 1.75rem);
+    border-radius: $radius-pill;
+    font-family: $font-heading;
+    font-size: clamp(0.7rem, 1.2vw + 0.42rem, 0.875rem);
+    font-weight: 600;
+    line-height: 1.2;
+    white-space: nowrap;
+    min-width: 0;
+    transition:
+      transform 0.35s $expo-ease,
+      background-color 0.35s $expo-ease,
+      border-color 0.35s $expo-ease,
+      box-shadow 0.35s $expo-ease;
+
+    @media (max-width: 230px) {
+      white-space: normal;
+    }
+
+    &--primary {
+      background-color: $color-accent;
+      color: #ffffff;
+      box-shadow: 0 8px 22px -6px rgba($color-accent, 0.52);
+
+      &:hover {
+        background-color: $color-accent-hover;
+        transform: translateY(-2px);
+
+        .hero__btn-arrow {
+          transform: translate(2px, -2px);
+        }
+      }
+    }
+
+    &--glass {
+      background-color: rgba(255, 255, 255, 0.13);
+      border: 1px solid rgba(255, 255, 255, 0.32);
+      backdrop-filter: blur(10px);
+      -webkit-backdrop-filter: blur(10px);
+      color: #ffffff;
+
+      &:hover {
+        background-color: rgba(255, 255, 255, 0.24);
+        border-color: #ffffff;
+        transform: translateY(-2px);
+      }
+    }
+  }
+
+  &__btn-arrow {
+    transition: transform 0.3s $expo-ease;
+    flex-shrink: 0;
+  }
+
+  // ==========================================
+  // BOTTOM DESTINATION SWITCHER
+  // (Lightweight Editorial Index on Mobile, Architectural Dock on Desktop)
+  // ==========================================
+  &__dock {
+    display: flex;
+    flex-direction: column;
+    gap: clamp(0.45rem, 1.2vh, 0.9rem);
+    padding-top: clamp(0.55rem, 1.4vh, 1.15rem);
+    border-top: 1px solid rgba(255, 255, 255, 0.16);
+    flex-shrink: 0;
+  }
+
+  &__dock-header {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: center;
+    justify-content: space-between;
+    gap: 0.25rem 0.6rem;
+  }
+
+  &__dock-kicker {
+    font-size: clamp(0.55rem, 1vw, 0.68rem);
+    font-weight: 700;
+    letter-spacing: 0.14em;
+    text-transform: uppercase;
+    color: rgba(255, 255, 255, 0.68);
+  }
+
+  &__dock-price {
+    font-family: $font-heading;
+    font-size: clamp(0.68rem, 1.2vw, 0.88rem);
+    font-weight: 700;
+    color: #ffd6c4;
+  }
+
+  // 2x2 sleek editorial chapter grid on mobile (NO heavy stacked boxes), 4-col bar on desktop
+  &__tabs {
+    display: grid;
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    gap: 0.25rem 0.85rem;
+
+    @include respond-up(md) {
+      grid-template-columns: repeat(4, minmax(0, 1fr));
+      gap: clamp(0.55rem, 1.2vw, 0.85rem);
+    }
+  }
+
+  &__tab {
+    position: relative;
+    display: flex;
+    align-items: center;
+    gap: 0.4rem;
+    padding: 0.42rem 0.15rem;
+    border-radius: 0;
+    background-color: transparent;
+    border: none;
+    border-bottom: 1px solid rgba(255, 255, 255, 0.2);
+    color: rgba(255, 255, 255, 0.72);
+    text-align: left;
+    min-width: 0;
+    transition:
+      color 0.3s $expo-ease,
+      border-color 0.3s $expo-ease,
+      background-color 0.3s $expo-ease;
+
+    &:hover {
+      color: #ffffff;
+    }
+
+    &--active {
+      color: #ffffff;
+
+      .hero__tab-num {
+        color: #ffd6c4;
+      }
+    }
+
+    // Desktop architectural pill styling (>= 768px)
+    @include respond-up(md) {
+      gap: 0.55rem;
+      padding: clamp(0.6rem, 1.3vh, 0.8rem) clamp(0.8rem, 1.6vw, 1.15rem);
+      border-radius: $radius-md;
+      background-color: rgba(255, 255, 255, 0.1);
+      border: 1px solid rgba(255, 255, 255, 0.16);
+      backdrop-filter: blur(8px);
+      -webkit-backdrop-filter: blur(8px);
+      color: rgba(255, 255, 255, 0.85);
+
+      &:hover {
+        border-color: rgba(255, 255, 255, 0.4);
+      }
+
+      &--active {
+        color: $color-primary;
+        border-color: #ffffff;
+
+        .hero__tab-num {
+          color: $color-accent;
+        }
+      }
+    }
+  }
+
+  // Gliding underline on mobile -> Full white pill background on desktop
+  &__tab-bg {
+    position: absolute;
+    left: 0;
+    right: 0;
+    bottom: -1px;
+    top: auto;
+    height: 2px;
+    border-radius: 2px;
+    background-color: #ffd6c4;
+    z-index: 0;
+
+    @include respond-up(md) {
+      inset: 0;
+      height: auto;
+      border-radius: inherit;
+      background-color: #ffffff;
+    }
+  }
+
+  &__tab-num,
+  &__tab-name {
+    position: relative;
+    z-index: 1;
+  }
+
+  &__tab-num {
+    font-family: $font-heading;
+    font-size: clamp(0.6rem, 1vw, 0.74rem);
+    font-weight: 700;
+    opacity: 0.9;
+    flex-shrink: 0;
+  }
+
+  &__tab-name {
+    font-family: $font-heading;
+    font-size: clamp(0.68rem, 1.2vw, 0.9rem);
+    font-weight: 700;
+    white-space: nowrap;
+    overflow: hidden;
+    text-overflow: ellipsis;
+  }
+}

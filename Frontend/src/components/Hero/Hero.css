@@ -1,0 +1,349 @@
+.hero {
+  position: relative;
+  width: 100%;
+  height: calc(100svh - 58px);
+  min-height: 470px;
+  max-height: 860px;
+  display: flex;
+  flex-direction: column;
+  background-color: #072630;
+  overflow: hidden;
+}
+@media (min-width: 1024px) {
+  .hero {
+    height: calc(100dvh - 76px);
+    min-height: 580px;
+    max-height: 980px;
+  }
+}
+.hero__backdrop {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  z-index: 0;
+  pointer-events: none;
+  will-change: transform;
+}
+.hero__bg-img {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  -o-object-fit: cover;
+     object-fit: cover;
+  -o-object-position: center;
+     object-position: center;
+}
+.hero__scrim {
+  position: absolute;
+  inset: 0;
+  background: linear-gradient(180deg, rgba(7, 38, 48, 0.52) 0%, rgba(7, 38, 48, 0.22) 44%, rgba(7, 38, 48, 0.84) 100%), linear-gradient(90deg, rgba(7, 38, 48, 0.58) 0%, rgba(7, 38, 48, 0.14) 65%, transparent 100%);
+}
+.hero__inner {
+  position: relative;
+  z-index: 1;
+  flex: 1;
+  display: flex;
+  flex-direction: column;
+  justify-content: space-between;
+  gap: clamp(0.65rem, 2vh, 2.25rem);
+  padding-block: clamp(0.75rem, 2.2vh, 2.15rem) clamp(0.85rem, 2.4vh, 2.25rem);
+  min-height: 0;
+}
+.hero__topbar {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: space-between;
+  gap: 0.5rem;
+  flex-shrink: 0;
+}
+.hero__eyebrow {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.45rem;
+  color: rgba(255, 255, 255, 0.92);
+  font-family: "Plus Jakarta Sans", -apple-system, BlinkMacSystemFont, sans-serif;
+  font-size: clamp(0.56rem, 1.1vw, 0.72rem);
+  font-weight: 600;
+  letter-spacing: 0.1em;
+  text-transform: uppercase;
+  max-width: 100%;
+}
+@media (min-width: 768px) {
+  .hero__eyebrow {
+    padding: 0.42rem 1rem;
+    border-radius: 9999px;
+    background-color: rgba(255, 255, 255, 0.14);
+    border: 1px solid rgba(255, 255, 255, 0.22);
+    backdrop-filter: blur(10px);
+    -webkit-backdrop-filter: blur(10px);
+    color: #ffffff;
+  }
+}
+.hero__eyebrow-dot {
+  width: 6px;
+  height: 6px;
+  border-radius: 50%;
+  background-color: #e05a2b;
+  flex-shrink: 0;
+}
+.hero__rating-pill {
+  display: none;
+}
+@media (min-width: 768px) {
+  .hero__rating-pill {
+    display: inline-flex;
+    align-items: center;
+    gap: 0.45rem;
+    padding: 0.42rem 1rem;
+    border-radius: 9999px;
+    background-color: rgba(7, 38, 48, 0.48);
+    border: 1px solid rgba(255, 255, 255, 0.18);
+    backdrop-filter: blur(10px);
+    -webkit-backdrop-filter: blur(10px);
+    color: rgba(255, 255, 255, 0.94);
+    font-family: "Plus Jakarta Sans", -apple-system, BlinkMacSystemFont, sans-serif;
+    font-size: clamp(0.68rem, 0.25vw + 0.55rem, 0.75rem);
+    font-weight: 600;
+  }
+}
+.hero__rating-star {
+  color: #c89b3c;
+}
+.hero__body {
+  display: flex;
+  flex-direction: column;
+  align-items: flex-start;
+  max-width: 740px;
+  margin-block: auto;
+  min-width: 0;
+}
+.hero__title {
+  display: flex;
+  flex-direction: column;
+  font-family: "Plus Jakarta Sans", -apple-system, BlinkMacSystemFont, sans-serif;
+  font-weight: 800;
+  font-size: clamp(1.3rem, min(5.4vw + 0.45rem, 5.8vh), 4.35rem);
+  line-height: 1.06;
+  letter-spacing: -0.025em;
+  color: #ffffff;
+  margin-bottom: clamp(0.55rem, 1.6vh, 1.35rem);
+  width: 100%;
+}
+.hero__title-mask {
+  display: block;
+  overflow: hidden;
+  padding-bottom: 0.07em;
+}
+.hero__title-line {
+  display: block;
+}
+.hero__title-line--highlight {
+  color: #ffd6c4;
+}
+.hero__subtitle {
+  font-size: clamp(0.75rem, 0.7vw + 0.54rem, 1.1rem);
+  line-height: 1.52;
+  color: rgba(255, 255, 255, 0.86);
+  max-width: 52ch;
+  margin-bottom: clamp(0.85rem, 2.2vh, 1.85rem);
+}
+@media (min-width: 768px) {
+  .hero__subtitle {
+    line-height: 1.65;
+  }
+}
+.hero__actions {
+  display: grid;
+  grid-template-columns: 1fr;
+  gap: 0.45rem;
+  width: 100%;
+}
+@media (min-width: 290px) {
+  .hero__actions {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    gap: 0.55rem;
+  }
+}
+@media (min-width: 768px) {
+  .hero__actions {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: center;
+    width: auto;
+    gap: 0.95rem;
+  }
+}
+.hero__btn {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 0.35rem;
+  padding: clamp(0.52rem, 1.3vh, 0.9rem) clamp(0.65rem, 2.2vw, 1.75rem);
+  border-radius: 9999px;
+  font-family: "Plus Jakarta Sans", -apple-system, BlinkMacSystemFont, sans-serif;
+  font-size: clamp(0.7rem, 1.2vw + 0.42rem, 0.875rem);
+  font-weight: 600;
+  line-height: 1.2;
+  white-space: nowrap;
+  min-width: 0;
+  transition: transform 0.35s cubic-bezier(0.16, 1, 0.3, 1), background-color 0.35s cubic-bezier(0.16, 1, 0.3, 1), border-color 0.35s cubic-bezier(0.16, 1, 0.3, 1), box-shadow 0.35s cubic-bezier(0.16, 1, 0.3, 1);
+}
+@media (max-width: 230px) {
+  .hero__btn {
+    white-space: normal;
+  }
+}
+.hero__btn--primary {
+  background-color: #e05a2b;
+  color: #ffffff;
+  box-shadow: 0 8px 22px -6px rgba(224, 90, 43, 0.52);
+}
+.hero__btn--primary:hover {
+  background-color: #c94a1e;
+  transform: translateY(-2px);
+}
+.hero__btn--primary:hover .hero__btn-arrow {
+  transform: translate(2px, -2px);
+}
+.hero__btn--glass {
+  background-color: rgba(255, 255, 255, 0.13);
+  border: 1px solid rgba(255, 255, 255, 0.32);
+  backdrop-filter: blur(10px);
+  -webkit-backdrop-filter: blur(10px);
+  color: #ffffff;
+}
+.hero__btn--glass:hover {
+  background-color: rgba(255, 255, 255, 0.24);
+  border-color: #ffffff;
+  transform: translateY(-2px);
+}
+.hero__btn-arrow {
+  transition: transform 0.3s cubic-bezier(0.16, 1, 0.3, 1);
+  flex-shrink: 0;
+}
+.hero__dock {
+  display: flex;
+  flex-direction: column;
+  gap: clamp(0.45rem, 1.2vh, 0.9rem);
+  padding-top: clamp(0.55rem, 1.4vh, 1.15rem);
+  border-top: 1px solid rgba(255, 255, 255, 0.16);
+  flex-shrink: 0;
+}
+.hero__dock-header {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: space-between;
+  gap: 0.25rem 0.6rem;
+}
+.hero__dock-kicker {
+  font-size: clamp(0.55rem, 1vw, 0.68rem);
+  font-weight: 700;
+  letter-spacing: 0.14em;
+  text-transform: uppercase;
+  color: rgba(255, 255, 255, 0.68);
+}
+.hero__dock-price {
+  font-family: "Plus Jakarta Sans", -apple-system, BlinkMacSystemFont, sans-serif;
+  font-size: clamp(0.68rem, 1.2vw, 0.88rem);
+  font-weight: 700;
+  color: #ffd6c4;
+}
+.hero__tabs {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 0.25rem 0.85rem;
+}
+@media (min-width: 768px) {
+  .hero__tabs {
+    grid-template-columns: repeat(4, minmax(0, 1fr));
+    gap: clamp(0.55rem, 1.2vw, 0.85rem);
+  }
+}
+.hero__tab {
+  position: relative;
+  display: flex;
+  align-items: center;
+  gap: 0.4rem;
+  padding: 0.42rem 0.15rem;
+  border-radius: 0;
+  background-color: transparent;
+  border: none;
+  border-bottom: 1px solid rgba(255, 255, 255, 0.2);
+  color: rgba(255, 255, 255, 0.72);
+  text-align: left;
+  min-width: 0;
+  transition: color 0.3s cubic-bezier(0.16, 1, 0.3, 1), border-color 0.3s cubic-bezier(0.16, 1, 0.3, 1), background-color 0.3s cubic-bezier(0.16, 1, 0.3, 1);
+}
+.hero__tab:hover {
+  color: #ffffff;
+}
+.hero__tab--active {
+  color: #ffffff;
+}
+.hero__tab--active .hero__tab-num {
+  color: #ffd6c4;
+}
+@media (min-width: 768px) {
+  .hero__tab {
+    gap: 0.55rem;
+    padding: clamp(0.6rem, 1.3vh, 0.8rem) clamp(0.8rem, 1.6vw, 1.15rem);
+    border-radius: 12px;
+    background-color: rgba(255, 255, 255, 0.1);
+    border: 1px solid rgba(255, 255, 255, 0.16);
+    backdrop-filter: blur(8px);
+    -webkit-backdrop-filter: blur(8px);
+    color: rgba(255, 255, 255, 0.85);
+  }
+  .hero__tab:hover {
+    border-color: rgba(255, 255, 255, 0.4);
+  }
+  .hero__tab--active {
+    color: #0b3b49;
+    border-color: #ffffff;
+  }
+  .hero__tab--active .hero__tab-num {
+    color: #e05a2b;
+  }
+}
+.hero__tab-bg {
+  position: absolute;
+  left: 0;
+  right: 0;
+  bottom: -1px;
+  top: auto;
+  height: 2px;
+  border-radius: 2px;
+  background-color: #ffd6c4;
+  z-index: 0;
+}
+@media (min-width: 768px) {
+  .hero__tab-bg {
+    inset: 0;
+    height: auto;
+    border-radius: inherit;
+    background-color: #ffffff;
+  }
+}
+.hero__tab-num, .hero__tab-name {
+  position: relative;
+  z-index: 1;
+}
+.hero__tab-num {
+  font-family: "Plus Jakarta Sans", -apple-system, BlinkMacSystemFont, sans-serif;
+  font-size: clamp(0.6rem, 1vw, 0.74rem);
+  font-weight: 700;
+  opacity: 0.9;
+  flex-shrink: 0;
+}
+.hero__tab-name {
+  font-family: "Plus Jakarta Sans", -apple-system, BlinkMacSystemFont, sans-serif;
+  font-size: clamp(0.68rem, 1.2vw, 0.9rem);
+  font-weight: 700;
+  white-space: nowrap;
+  overflow: hidden;
+  text-overflow: ellipsis;
+}/*# sourceMappingURL=Hero.css.map */

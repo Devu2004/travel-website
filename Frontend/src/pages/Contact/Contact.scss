@@ -1,0 +1,533 @@
+@use '../../styles/variables' as *;
+@use '../../styles/mixins' as *;
+
+$expo-ease: cubic-bezier(0.16, 1, 0.3, 1);
+
+.contact-page {
+  background-color: $bg-primary;
+  overflow-x: clip;
+}
+
+// ==========================================
+// 1. EDITORIAL HERO HEADER
+// ==========================================
+.contact-hero {
+  padding-block: clamp(1.5rem, 3.8vw, 3.25rem) clamp(1.5rem, 3.2vw, 2.5rem);
+
+  &__top {
+    display: grid;
+    grid-template-columns: 1fr;
+    align-items: end;
+    gap: clamp(1rem, 2.8vw, 3rem);
+
+    @include respond-up(lg) {
+      grid-template-columns: minmax(0, 1.24fr) minmax(0, 0.76fr);
+    }
+  }
+
+  &__lead {
+    display: flex;
+    flex-direction: column;
+    align-items: flex-start;
+    min-width: 0;
+  }
+
+  &__eyebrow {
+    display: inline-flex;
+    align-items: center;
+    gap: 0.48rem;
+    padding: clamp(0.28rem, 0.9vw, 0.38rem) clamp(0.65rem, 1.8vw, 0.9rem);
+    border-radius: $radius-pill;
+    background-color: $color-primary-tint;
+    color: $color-primary;
+    font-family: $font-heading;
+    font-size: clamp(0.6rem, 1.1vw, 0.72rem);
+    font-weight: 700;
+    letter-spacing: 0.12em;
+    text-transform: uppercase;
+    margin-bottom: clamp(0.75rem, 1.8vw, 1.15rem);
+    max-width: 100%;
+  }
+
+  &__eyebrow-dot {
+    width: 6px;
+    height: 6px;
+    border-radius: 50%;
+    background-color: $color-accent;
+    flex-shrink: 0;
+  }
+
+  &__title {
+    display: flex;
+    flex-direction: column;
+    font-family: $font-heading;
+    font-weight: 800;
+    // Calibrated so words fit cleanly down to 200px without clipping
+    font-size: clamp(1.3rem, 4.2vw + 0.52rem, 3.55rem);
+    line-height: 1.07;
+    letter-spacing: -0.028em;
+    color: $color-primary;
+    width: 100%;
+  }
+
+  &__title-mask {
+    display: block;
+    overflow: hidden;
+    padding-bottom: 0.08em;
+  }
+
+  &__title-line {
+    display: block;
+
+    &--accent {
+      color: $color-accent;
+    }
+  }
+
+  &__subtitle {
+    font-size: $fs-body-lg;
+    line-height: 1.65;
+    color: $text-secondary;
+    max-width: 48ch;
+
+    @include respond-up(lg) {
+      padding-bottom: 0.25rem;
+    }
+  }
+}
+
+// ==========================================
+// 2. MAIN SPLIT GRID (Form + Concierge Desk)
+// ==========================================
+.contact-main {
+  background-color: $bg-surface;
+  padding-block: $section-py;
+  border-top: 1px solid rgba($color-primary, 0.08);
+
+  &__grid {
+    display: grid;
+    grid-template-columns: 1fr;
+    align-items: start;
+    gap: clamp(1.5rem, 3.5vw, 3rem);
+
+    @include respond-up(lg) {
+      grid-template-columns: minmax(0, 1.25fr) minmax(0, 0.75fr);
+    }
+  }
+}
+
+// ==========================================
+// TRIP BRIEF FORM CARD (200px -> Desktop)
+// ==========================================
+.contact-form-card {
+  background-color: $bg-primary;
+  border: 1px solid $border-light;
+  border-radius: clamp(16px, 2.2vw, 24px);
+  padding: clamp(1rem, 3.2vw, 2.5rem);
+  min-width: 0;
+}
+
+.contact-form {
+  display: flex;
+  flex-direction: column;
+  gap: clamp(1.15rem, 2.6vw, 1.75rem);
+
+  &__group {
+    display: flex;
+    flex-direction: column;
+    gap: 0.65rem;
+  }
+
+  &__label {
+    font-family: $font-heading;
+    font-size: $fs-xs;
+    font-weight: 800;
+    letter-spacing: 0.1em;
+    text-transform: uppercase;
+    color: $color-primary;
+  }
+
+  &__pills {
+    display: flex;
+    flex-wrap: wrap;
+    gap: clamp(0.35rem, 1vw, 0.55rem);
+  }
+
+  &__fields {
+    display: grid;
+    grid-template-columns: 1fr;
+    gap: clamp(0.85rem, 2vw, 1.25rem);
+
+    @include respond-up(sm) {
+      grid-template-columns: repeat(2, minmax(0, 1fr));
+    }
+  }
+
+  &__actions {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: center;
+    gap: clamp(0.6rem, 1.5vw, 0.95rem);
+    padding-top: 0.35rem;
+  }
+
+  &__submit,
+  &__whatsapp {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    gap: 0.45rem;
+    padding: clamp(0.7rem, 1.6vw, 0.92rem) clamp(1.15rem, 2.4vw, 1.75rem);
+    border-radius: $radius-pill;
+    font-family: $font-heading;
+    font-size: $fs-sm;
+    font-weight: 600;
+    line-height: 1.2;
+    transition:
+      background-color 0.3s $expo-ease,
+      border-color 0.3s $expo-ease,
+      transform 0.3s $expo-ease,
+      box-shadow 0.3s $expo-ease;
+
+    @media (max-width: 320px) {
+      width: 100%;
+      white-space: normal;
+    }
+  }
+
+  &__submit {
+    background-color: $color-accent;
+    color: #ffffff;
+    box-shadow: 0 10px 24px -6px rgba($color-accent, 0.42);
+
+    &:hover {
+      background-color: $color-accent-hover;
+      transform: translateY(-2px);
+    }
+  }
+
+  &__whatsapp {
+    border: 1.5px solid rgba($color-primary, 0.24);
+    background-color: $bg-surface;
+    color: $color-primary;
+
+    &:hover {
+      border-color: $color-primary;
+      background-color: $color-primary-tint;
+      transform: translateY(-2px);
+    }
+  }
+}
+
+// Trip Style Interactive Pill
+.contact-pill {
+  position: relative;
+  padding: clamp(0.45rem, 1vw, 0.6rem) clamp(0.75rem, 1.6vw, 1.1rem);
+  border-radius: $radius-pill;
+  border: 1px solid $border-light;
+  background-color: $bg-surface;
+  font-family: $font-heading;
+  font-size: clamp(0.7rem, 1.05vw, 0.82rem);
+  font-weight: 600;
+  color: $text-secondary;
+  transition: color 0.3s $expo-ease, border-color 0.3s $expo-ease;
+
+  &:hover {
+    border-color: rgba($color-primary, 0.3);
+    color: $color-primary;
+  }
+
+  &--active {
+    color: #ffffff;
+    border-color: $color-primary;
+
+    &:hover {
+      color: #ffffff;
+    }
+  }
+
+  &__bg {
+    position: absolute;
+    inset: 0;
+    border-radius: inherit;
+    background-color: $color-primary;
+    z-index: 0;
+  }
+
+  &__text {
+    position: relative;
+    z-index: 1;
+  }
+}
+
+// Form Inputs (200px Micro-Screen Safe)
+.field {
+  display: flex;
+  flex-direction: column;
+  gap: 0.38rem;
+  min-width: 0;
+
+  &__label {
+    font-family: $font-heading;
+    font-size: $fs-xs;
+    font-weight: 700;
+    color: $color-primary;
+  }
+
+  &__input {
+    width: 100%;
+    min-width: 0;
+    padding: clamp(0.62rem, 1.4vw, 0.82rem) clamp(0.75rem, 1.6vw, 1rem);
+    border-radius: $radius-md;
+    border: 1.5px solid $border-light;
+    background-color: $bg-surface;
+    font-size: $fs-sm;
+    color: $text-primary;
+    transition: border-color 0.25s $expo-ease, box-shadow 0.25s $expo-ease;
+
+    &::placeholder {
+      color: rgba($text-secondary, 0.65);
+    }
+
+    &:focus {
+      outline: none;
+      border-color: $color-primary;
+      box-shadow: 0 0 0 3px rgba($color-primary, 0.1);
+    }
+
+    &--error {
+      border-color: $color-accent;
+    }
+  }
+
+  &__select {
+    cursor: pointer;
+  }
+
+  &__textarea {
+    resize: vertical;
+    min-height: 92px;
+  }
+
+  &__error {
+    font-size: 0.7rem;
+    font-weight: 600;
+    color: $color-accent;
+  }
+}
+
+// Confirmation State
+.contact-success {
+  display: flex;
+  flex-direction: column;
+  align-items: flex-start;
+  gap: clamp(0.85rem, 2vw, 1.25rem);
+  padding-block: clamp(0.5rem, 1.5vw, 1.25rem);
+
+  &__badge {
+    padding: 0.3rem 0.75rem;
+    border-radius: $radius-pill;
+    background-color: $color-primary-tint;
+    color: $color-primary;
+    font-family: $font-heading;
+    font-size: $fs-xs;
+    font-weight: 700;
+    letter-spacing: 0.1em;
+    text-transform: uppercase;
+  }
+
+  &__title {
+    font-family: $font-heading;
+    font-weight: 800;
+    font-size: clamp(1.18rem, 2.4vw + 0.45rem, 1.95rem);
+    line-height: 1.2;
+    color: $color-primary;
+  }
+
+  &__desc {
+    font-size: $fs-body;
+    line-height: 1.65;
+    color: $text-secondary;
+    max-width: 52ch;
+
+    strong {
+      color: $text-primary;
+    }
+  }
+
+  &__actions {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: center;
+    gap: 0.65rem;
+    margin-top: 0.35rem;
+    width: 100%;
+  }
+
+  &__btn {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    gap: 0.45rem;
+    padding: 0.72rem 1.45rem;
+    border-radius: $radius-pill;
+    font-family: $font-heading;
+    font-size: $fs-sm;
+    font-weight: 600;
+    transition: background-color 0.3s $expo-ease, transform 0.3s $expo-ease;
+
+    @media (max-width: 320px) {
+      width: 100%;
+      white-space: normal;
+    }
+
+    &--primary {
+      background-color: $color-accent;
+      color: #ffffff;
+
+      &:hover {
+        background-color: $color-accent-hover;
+        transform: translateY(-2px);
+      }
+    }
+
+    &--outline {
+      border: 1.5px solid rgba($color-primary, 0.24);
+      background-color: $bg-surface;
+      color: $color-primary;
+
+      &:hover {
+        border-color: $color-primary;
+      }
+    }
+  }
+}
+
+// ==========================================
+// RIGHT DIRECT CONCIERGE CARD (200px Safe)
+// ==========================================
+.concierge-card {
+  display: flex;
+  flex-direction: column;
+  gap: clamp(1.25rem, 2.8vw, 1.85rem);
+  padding: clamp(1.1rem, 2.8vw, 2.15rem);
+  border-radius: clamp(16px, 2.2vw, 24px);
+  background-color: $bg-dark;
+  color: $text-light;
+  min-width: 0;
+
+  &__top {
+    display: flex;
+    flex-direction: column;
+    gap: 0.45rem;
+  }
+
+  &__kicker {
+    font-family: $font-heading;
+    font-size: clamp(0.6rem, 1vw, 0.72rem);
+    font-weight: 700;
+    letter-spacing: 0.14em;
+    text-transform: uppercase;
+    color: #ffd6c4;
+  }
+
+  &__title {
+    font-family: $font-heading;
+    font-weight: 800;
+    font-size: clamp(1.1rem, 1.9vw + 0.45rem, 1.65rem);
+    line-height: 1.2;
+    color: #ffffff;
+  }
+
+  &__sub {
+    font-size: $fs-sm;
+    line-height: 1.6;
+    color: $text-muted-light;
+  }
+
+  &__channels {
+    display: flex;
+    flex-direction: column;
+    gap: 0.9rem;
+    padding-block: 1.15rem;
+    border-top: 1px solid $border-dark;
+    border-bottom: 1px solid $border-dark;
+  }
+
+  &__next {
+    display: flex;
+    flex-direction: column;
+    gap: 0.75rem;
+  }
+
+  &__next-title {
+    font-family: $font-heading;
+    font-size: $fs-xs;
+    font-weight: 700;
+    letter-spacing: 0.12em;
+    text-transform: uppercase;
+    color: rgba(255, 255, 255, 0.62);
+  }
+
+  &__list {
+    display: flex;
+    flex-direction: column;
+    gap: 0.65rem;
+
+    li {
+      display: flex;
+      align-items: flex-start;
+      gap: 0.6rem;
+      font-size: $fs-sm;
+      line-height: 1.5;
+      color: rgba(255, 255, 255, 0.88);
+    }
+  }
+
+  &__num {
+    font-family: $font-heading;
+    font-size: $fs-xs;
+    font-weight: 800;
+    color: #ffd6c4;
+    flex-shrink: 0;
+    padding-top: 0.12rem;
+  }
+}
+
+.channel-item {
+  display: flex;
+  flex-direction: column;
+  gap: 0.15rem;
+  min-width: 0;
+
+  &__label {
+    font-size: 0.65rem;
+    font-weight: 600;
+    letter-spacing: 0.1em;
+    text-transform: uppercase;
+    color: rgba(255, 255, 255, 0.54);
+  }
+
+  &__val {
+    font-family: $font-heading;
+    font-size: clamp(0.92rem, 1.3vw + 0.45rem, 1.12rem);
+    font-weight: 700;
+    color: #ffffff;
+    transition: color 0.25s $expo-ease;
+
+    &:hover {
+      color: #ffd6c4;
+    }
+
+    &--email {
+      overflow-wrap: anywhere;
+      word-break: break-word;
+    }
+  }
+
+  &__text {
+    font-size: $fs-sm;
+    line-height: 1.5;
+    color: $text-muted-light;
+  }
+}

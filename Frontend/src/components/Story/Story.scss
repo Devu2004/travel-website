@@ -1,0 +1,282 @@
+@use '../../styles/variables' as *;
+@use '../../styles/mixins' as *;
+
+$expo-ease: cubic-bezier(0.16, 1, 0.3, 1);
+
+.story {
+  position: relative;
+  background-color: $bg-primary;
+  padding-block: $section-py;
+  overflow-x: clip;
+
+  &__grid {
+    display: grid;
+    grid-template-columns: 1fr;
+    align-items: center;
+    gap: clamp(1.75rem, 5vw, 4.5rem);
+
+    @include respond-up(lg) {
+      grid-template-columns: minmax(0, 0.94fr) minmax(0, 1.06fr);
+    }
+  }
+
+  // ==========================================
+  // LEFT EDITORIAL VISUAL FRAME (200px Safe)
+  // ==========================================
+  &__visual {
+    width: 100%;
+    min-width: 0;
+  }
+
+  &__frame {
+    position: relative;
+    width: 100%;
+    aspect-ratio: 4 / 4.6;
+    max-height: 620px;
+    border-radius: clamp(14px, 2.2vw, 22px);
+    overflow: hidden;
+    background-color: $color-primary-tint;
+    box-shadow: $shadow-lg;
+
+    @include micro-screen {
+      aspect-ratio: 1 / 1.12;
+    }
+  }
+
+  &__img {
+    width: 100%;
+    height: 100%;
+    object-fit: cover;
+    object-position: center;
+    will-change: transform;
+  }
+
+  &__scrim {
+    position: absolute;
+    inset: 0;
+    background: linear-gradient(
+      to top,
+      rgba($bg-dark, 0.68) 0%,
+      rgba($bg-dark, 0.1) 45%,
+      transparent 100%
+    );
+    pointer-events: none;
+  }
+
+  &__note {
+    position: absolute;
+    left: clamp(0.75rem, 2.2vw, 1.5rem);
+    right: clamp(0.75rem, 2.2vw, 1.5rem);
+    bottom: clamp(0.75rem, 2.2vw, 1.5rem);
+    display: flex;
+    flex-direction: column;
+    gap: 0.2rem;
+    color: #ffffff;
+  }
+
+  &__note-year {
+    font-family: $font-heading;
+    font-size: clamp(0.6rem, 1.1vw, 0.72rem);
+    font-weight: 700;
+    letter-spacing: 0.18em;
+    color: #ffd6c4;
+  }
+
+  &__note-text {
+    font-family: $font-heading;
+    font-size: clamp(0.78rem, 1.4vw, 0.98rem);
+    font-weight: 600;
+    line-height: 1.35;
+    color: rgba(255, 255, 255, 0.94);
+  }
+
+  // ==========================================
+  // RIGHT STORYTELLING CONTENT
+  // ==========================================
+  &__content {
+    display: flex;
+    flex-direction: column;
+    align-items: flex-start;
+    min-width: 0;
+  }
+
+  &__eyebrow {
+    display: inline-flex;
+    align-items: center;
+    gap: 0.48rem;
+    padding: clamp(0.28rem, 0.9vw, 0.38rem) clamp(0.65rem, 1.8vw, 0.9rem);
+    border-radius: $radius-pill;
+    background-color: $color-primary-tint;
+    color: $color-primary;
+    font-family: $font-heading;
+    font-size: clamp(0.6rem, 1.1vw, 0.72rem);
+    font-weight: 700;
+    letter-spacing: 0.12em;
+    text-transform: uppercase;
+    margin-bottom: clamp(0.85rem, 2vw, 1.25rem);
+    max-width: 100%;
+  }
+
+  &__eyebrow-dot {
+    width: 6px;
+    height: 6px;
+    border-radius: 50%;
+    background-color: $color-accent;
+    flex-shrink: 0;
+  }
+
+  &__title {
+    display: flex;
+    flex-direction: column;
+    font-family: $font-heading;
+    font-weight: 800;
+    // Calibrated so words fit cleanly down to 200px and scale gracefully on desktop
+    font-size: clamp(1.26rem, 3.6vw + 0.52rem, 3rem);
+    line-height: 1.1;
+    letter-spacing: -0.025em;
+    color: $color-primary;
+    margin-bottom: clamp(0.9rem, 2.2vw, 1.45rem);
+    width: 100%;
+  }
+
+  &__title-mask {
+    display: block;
+    overflow: hidden;
+    padding-bottom: 0.08em;
+  }
+
+  &__title-line {
+    display: block;
+
+    &--accent {
+      color: $color-accent;
+    }
+  }
+
+  &__lead {
+    font-family: $font-heading;
+    font-size: clamp(0.9rem, 0.9vw + 0.62rem, 1.18rem);
+    font-weight: 600;
+    line-height: 1.55;
+    color: $text-primary;
+    max-width: 52ch;
+    margin-bottom: clamp(0.7rem, 1.8vw, 1.05rem);
+  }
+
+  &__body {
+    font-size: $fs-body;
+    line-height: 1.72;
+    color: $text-secondary;
+    max-width: 56ch;
+    margin-bottom: clamp(1.35rem, 3vw, 2.1rem);
+  }
+
+  // ==========================================
+  // CLEAN EDITORIAL PILLARS (Zero Card Bloat)
+  // ==========================================
+  &__pillars {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(min(100%, 190px), 1fr));
+    gap: clamp(1rem, 2.5vw, 1.75rem);
+    width: 100%;
+    padding-block: clamp(1rem, 2.4vw, 1.45rem);
+    border-top: 1px solid rgba($color-primary, 0.12);
+    border-bottom: 1px solid rgba($color-primary, 0.12);
+    margin-bottom: clamp(1.4rem, 3.2vw, 2.25rem);
+  }
+
+  &__pillar {
+    display: flex;
+    flex-direction: column;
+    gap: 0.35rem;
+    min-width: 0;
+  }
+
+  &__pillar-head {
+    display: flex;
+    align-items: baseline;
+    gap: 0.45rem;
+  }
+
+  &__pillar-num {
+    font-family: $font-heading;
+    font-size: $fs-xs;
+    font-weight: 800;
+    color: $color-accent;
+    flex-shrink: 0;
+  }
+
+  &__pillar-title {
+    font-family: $font-heading;
+    font-size: $fs-h4;
+    font-weight: 700;
+    color: $color-primary;
+  }
+
+  &__pillar-desc {
+    font-size: $fs-sm;
+    line-height: 1.55;
+    color: $text-secondary;
+  }
+
+  // ==========================================
+  // EXPLORE CTA BUTTON (-> /about)
+  // ==========================================
+  &__actions {
+    width: 100%;
+    display: flex;
+    align-items: center;
+  }
+
+  &__cta {
+    position: relative;
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    gap: 0.55rem;
+    overflow: hidden;
+    padding: clamp(0.68rem, 1.7vw, 0.92rem) clamp(1.15rem, 2.6vw, 1.85rem);
+    border-radius: $radius-pill;
+    background-color: $color-primary;
+    color: #ffffff;
+    font-family: $font-heading;
+    font-size: $fs-sm;
+    font-weight: 600;
+    line-height: 1.2;
+    box-shadow: 0 10px 24px -8px rgba($color-primary, 0.36);
+    transition: transform 0.35s $expo-ease, box-shadow 0.35s $expo-ease;
+
+    @include micro-screen {
+      width: 100%;
+      white-space: normal;
+    }
+
+    &-fill {
+      position: absolute;
+      inset: 0;
+      background-color: $color-accent;
+      transform: translateY(102%);
+      transition: transform 0.42s $expo-ease;
+    }
+
+    &-text,
+    &-arrow {
+      position: relative;
+      z-index: 1;
+      transition: transform 0.35s $expo-ease;
+    }
+
+    &:hover {
+      transform: translateY(-2px);
+      box-shadow: 0 14px 28px -8px rgba($color-accent, 0.42);
+
+      .story__cta-fill {
+        transform: translateY(0%);
+      }
+
+      .story__cta-arrow {
+        transform: translate(2px, -2px);
+      }
+    }
+  }
+}

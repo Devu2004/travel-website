@@ -1,0 +1,81 @@
+// ==========================================
+// COLOR PALETTE — TRAVEL AGENCY SYSTEM
+// ==========================================
+$color-primary: #0b3b49;        // Deep Ocean Teal (Trust & Authority)
+$color-primary-light: #14586c;  // Hover / Active Ocean
+$color-primary-tint: #ebf4f6;   // Subtle Lagoon Badge / Section Tint
+
+$color-accent: #e05a2b;         // Warm Sunset Coral (High-Conversion CTAs)
+$color-accent-hover: #c94a1e;
+$color-accent-tint: #fdf0eb;
+
+$color-gold: #c89b3c;           // Ratings, Highlights & Luxury Touches
+
+// Surfaces & Neutrals
+$bg-primary: #faf9f6;           // Warm Alabaster (Clean Editorial Base)
+$bg-surface: #ffffff;           // Pure White Cards & Modals
+$bg-dark: #072630;              // Footer & Dark Contrast Sections
+
+// Typography Colors
+$text-primary: #111827;         // Deep Charcoal
+$text-secondary: #4b5563;       // Slate Muted
+$text-light: #f9fafb;           // Text on Dark Backgrounds
+$text-muted-light: #cbd5e1;
+
+// Borders & Dividers
+$border-light: #e5e7eb;
+$border-dark: rgba(255, 255, 255, 0.14);
+
+// ==========================================
+// TYPOGRAPHY & FLUID SCALES (200px -> Desktop)
+// ==========================================
+$font-heading: 'Plus Jakarta Sans', -apple-system, BlinkMacSystemFont, sans-serif;
+$font-body: 'Inter', -apple-system, BlinkMacSystemFont, sans-serif;
+
+// Min values are calibrated for 200px screens so words never clip
+$fs-hero: clamp(1.45rem, 4.5vw + 0.65rem, 3.65rem);
+$fs-h1: clamp(1.35rem, 3.8vw + 0.6rem, 3rem);
+$fs-h2: clamp(1.2rem, 2.8vw + 0.55rem, 2.25rem);
+$fs-h3: clamp(1.05rem, 1.8vw + 0.5rem, 1.5rem);
+$fs-h4: clamp(0.95rem, 1.2vw + 0.45rem, 1.2rem);
+
+$fs-body-lg: clamp(0.9rem, 0.8vw + 0.65rem, 1.125rem);
+$fs-body: clamp(0.82rem, 0.5vw + 0.65rem, 1rem);
+$fs-sm: clamp(0.75rem, 0.35vw + 0.6rem, 0.875rem);
+$fs-xs: clamp(0.68rem, 0.25vw + 0.55rem, 0.75rem);
+
+// ==========================================
+// FLUID SPACING & LAYOUT TOKENS
+// ==========================================
+$container-max: 1560px;
+$container-pad: clamp(0.55rem, 2.2vw, 2rem); // ~9px at 200px, 32px at wide desktop
+$section-py: clamp(2.5rem, 5.5vw, 5rem);
+
+$radius-sm: 6px;
+$radius-md: 12px;
+$radius-lg: 20px;
+$radius-pill: 9999px;
+
+// Shadows
+$shadow-sm: 0 2px 8px rgba(11, 59, 73, 0.06);
+$shadow-md: 0 10px 25px -5px rgba(11, 59, 73, 0.1);
+$shadow-lg: 0 20px 40px -10px rgba(11, 59, 73, 0.16);
+
+// Transitions
+$ease-smooth: cubic-bezier(0.22, 1, 0.36, 1);
+$transition-fast: 0.2s $ease-smooth;
+$transition-base: 0.35s $ease-smooth;
+
+// Z-Index Layers
+$z-base: 1;
+$z-sticky: 50;
+$z-navbar: 100;
+$z-drawer: 200;
+$z-modal: 300;
+
+// Breakpoints
+$bp-xs: 200px;
+$bp-sm: 480px;
+$bp-md: 768px;
+$bp-lg: 1024px;
+$bp-xl: 1280px;

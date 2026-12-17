@@ -1,0 +1,323 @@
+.testi-sec {
+  position: relative;
+  background-color: #ffffff;
+  padding-block: clamp(2.5rem, 5.5vw, 5rem);
+  border-top: 1px solid rgba(11, 59, 73, 0.08);
+  overflow-x: clip;
+}
+.testi-sec__container {
+  display: flex;
+  flex-direction: column;
+  gap: clamp(1.5rem, 3.5vw, 2.75rem);
+}
+.testi-sec__header {
+  display: flex;
+  flex-direction: column;
+  align-items: flex-start;
+  justify-content: space-between;
+  gap: clamp(1rem, 2.4vw, 1.75rem);
+}
+@media (min-width: 1024px) {
+  .testi-sec__header {
+    flex-direction: row;
+    align-items: flex-end;
+  }
+}
+.testi-sec__heading-block {
+  display: flex;
+  flex-direction: column;
+  align-items: flex-start;
+  min-width: 0;
+}
+.testi-sec__eyebrow {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.48rem;
+  padding: clamp(0.28rem, 0.9vw, 0.38rem) clamp(0.65rem, 1.8vw, 0.9rem);
+  border-radius: 9999px;
+  background-color: #ebf4f6;
+  color: #0b3b49;
+  font-family: "Plus Jakarta Sans", -apple-system, BlinkMacSystemFont, sans-serif;
+  font-size: clamp(0.6rem, 1.1vw, 0.72rem);
+  font-weight: 700;
+  letter-spacing: 0.12em;
+  text-transform: uppercase;
+  margin-bottom: clamp(0.65rem, 1.5vw, 0.95rem);
+  max-width: 100%;
+}
+.testi-sec__eyebrow-dot {
+  width: 6px;
+  height: 6px;
+  border-radius: 50%;
+  background-color: #e05a2b;
+  flex-shrink: 0;
+}
+.testi-sec__title {
+  display: flex;
+  flex-direction: column;
+  font-family: "Plus Jakarta Sans", -apple-system, BlinkMacSystemFont, sans-serif;
+  font-weight: 800;
+  font-size: clamp(1.26rem, 3.4vw + 0.52rem, 2.95rem);
+  line-height: 1.08;
+  letter-spacing: -0.025em;
+  color: #0b3b49;
+  width: 100%;
+}
+.testi-sec__title-mask {
+  display: block;
+  overflow: hidden;
+  padding-bottom: 0.08em;
+}
+.testi-sec__title-line {
+  display: block;
+}
+.testi-sec__title-line--accent {
+  color: #e05a2b;
+}
+.testi-sec__summary-badge {
+  display: inline-flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 0.45rem 0.65rem;
+  padding: clamp(0.45rem, 1.2vw, 0.65rem) clamp(0.75rem, 1.8vw, 1.15rem);
+  border-radius: clamp(12px, 2vw, 9999px);
+  background-color: #faf9f6;
+  border: 1px solid #e5e7eb;
+  max-width: 100%;
+}
+.testi-sec__stars {
+  color: #c89b3c;
+  font-size: clamp(0.75rem, 1.1vw, 0.9rem);
+  letter-spacing: 0.08em;
+  line-height: 1;
+}
+.testi-sec__score {
+  font-family: "Plus Jakarta Sans", -apple-system, BlinkMacSystemFont, sans-serif;
+  font-size: clamp(0.68rem, 1vw, 0.8rem);
+  font-weight: 700;
+  color: #0b3b49;
+}
+.testi-sec__stage {
+  width: 100%;
+}
+
+.testi-stage {
+  display: grid;
+  grid-template-columns: 1fr;
+  background-color: #faf9f6;
+  border: 1px solid #e5e7eb;
+  border-radius: clamp(16px, 2.2vw, 24px);
+  overflow: hidden;
+  box-shadow: 0 10px 25px -5px rgba(11, 59, 73, 0.1);
+}
+@media (min-width: 1024px) {
+  .testi-stage {
+    grid-template-columns: minmax(0, 0.86fr) minmax(0, 1.14fr);
+    min-height: 440px;
+  }
+}
+.testi-stage__media {
+  position: relative;
+  width: 100%;
+  aspect-ratio: 16/10;
+  overflow: hidden;
+  background-color: #072630;
+}
+@media (max-width: 359px) {
+  .testi-stage__media {
+    aspect-ratio: 4/3;
+  }
+}
+@media (min-width: 1024px) {
+  .testi-stage__media {
+    aspect-ratio: auto;
+    height: 100%;
+  }
+}
+.testi-stage__img {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  -o-object-fit: cover;
+     object-fit: cover;
+  -o-object-position: center;
+     object-position: center;
+}
+.testi-stage__scrim {
+  position: absolute;
+  inset: 0;
+  background: linear-gradient(to top, rgba(7, 38, 48, 0.72) 0%, transparent 55%);
+  pointer-events: none;
+}
+.testi-stage__trip-tag {
+  position: absolute;
+  left: clamp(0.65rem, 1.8vw, 1.35rem);
+  right: clamp(0.65rem, 1.8vw, 1.35rem);
+  bottom: clamp(0.65rem, 1.8vw, 1.35rem);
+  display: inline-flex;
+  align-items: center;
+  gap: 0.45rem;
+  padding: clamp(0.38rem, 1vw, 0.55rem) clamp(0.65rem, 1.5vw, 0.95rem);
+  border-radius: clamp(10px, 1.5vw, 9999px);
+  background-color: rgba(7, 38, 48, 0.72);
+  border: 1px solid rgba(255, 255, 255, 0.16);
+  backdrop-filter: blur(10px);
+  -webkit-backdrop-filter: blur(10px);
+  color: #ffffff;
+  font-family: "Plus Jakarta Sans", -apple-system, BlinkMacSystemFont, sans-serif;
+  font-size: clamp(0.62rem, 1vw, 0.76rem);
+  font-weight: 600;
+  width: -moz-fit-content;
+  width: fit-content;
+  max-width: calc(100% - clamp(1.3rem, 3.6vw, 2.7rem));
+}
+.testi-stage__trip-dot {
+  width: 6px;
+  height: 6px;
+  border-radius: 50%;
+  background-color: #e05a2b;
+  flex-shrink: 0;
+}
+.testi-stage__content {
+  display: flex;
+  flex-direction: column;
+  justify-content: space-between;
+  gap: clamp(1.25rem, 3vw, 2.25rem);
+  padding: clamp(1rem, 3.2vw, 2.75rem);
+  min-width: 0;
+}
+.testi-stage__quote-wrap {
+  display: flex;
+  flex-direction: column;
+  gap: clamp(0.35rem, 1vw, 0.65rem);
+  min-width: 0;
+}
+.testi-stage__mark {
+  font-family: "Plus Jakarta Sans", -apple-system, BlinkMacSystemFont, sans-serif;
+  font-weight: 800;
+  font-size: clamp(2.2rem, 4.5vw, 3.75rem);
+  line-height: 0.75;
+  color: #e05a2b;
+  -webkit-user-select: none;
+     -moz-user-select: none;
+          user-select: none;
+}
+.testi-stage__story {
+  display: flex;
+  flex-direction: column;
+  gap: clamp(1rem, 2.2vw, 1.5rem);
+}
+.testi-stage__quote {
+  font-family: "Plus Jakarta Sans", -apple-system, BlinkMacSystemFont, sans-serif;
+  font-weight: 600;
+  font-size: clamp(0.95rem, 1.4vw + 0.52rem, 1.48rem);
+  line-height: 1.48;
+  letter-spacing: -0.015em;
+  color: #0b3b49;
+}
+.testi-stage__author-row {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 0.75rem;
+}
+.testi-stage__author-info {
+  display: flex;
+  flex-direction: column;
+  gap: 0.15rem;
+  min-width: 0;
+}
+.testi-stage__author {
+  font-family: "Plus Jakarta Sans", -apple-system, BlinkMacSystemFont, sans-serif;
+  font-weight: 800;
+  font-size: clamp(0.88rem, 1.2vw + 0.45rem, 1.1rem);
+  color: #111827;
+}
+.testi-stage__location {
+  font-size: clamp(0.68rem, 0.25vw + 0.55rem, 0.75rem);
+  font-weight: 500;
+  color: #4b5563;
+}
+
+.testi-controls {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: space-between;
+  gap: 0.75rem;
+  padding-top: clamp(0.85rem, 2vw, 1.25rem);
+  border-top: 1px solid #e5e7eb;
+}
+.testi-controls__chapters {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: clamp(0.3rem, 0.9vw, 0.45rem);
+}
+.testi-controls__tab {
+  position: relative;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  width: clamp(30px, 6vw, 38px);
+  height: clamp(30px, 6vw, 38px);
+  border-radius: 50%;
+  border: 1px solid rgba(11, 59, 73, 0.18);
+  background-color: #ffffff;
+  color: #4b5563;
+  font-family: "Plus Jakarta Sans", -apple-system, BlinkMacSystemFont, sans-serif;
+  font-size: clamp(0.64rem, 1vw, 0.75rem);
+  font-weight: 700;
+  transition: color 0.3s cubic-bezier(0.16, 1, 0.3, 1), border-color 0.3s cubic-bezier(0.16, 1, 0.3, 1);
+}
+.testi-controls__tab:hover {
+  border-color: #0b3b49;
+  color: #0b3b49;
+}
+.testi-controls__tab--active {
+  color: #ffffff;
+  border-color: #0b3b49;
+}
+.testi-controls__tab--active:hover {
+  color: #ffffff;
+}
+.testi-controls__tab-bg {
+  position: absolute;
+  inset: 0;
+  border-radius: 50%;
+  background-color: #0b3b49;
+  z-index: 0;
+}
+.testi-controls__tab-num {
+  position: relative;
+  z-index: 1;
+}
+.testi-controls__arrows {
+  display: flex;
+  align-items: center;
+  gap: 0.45rem;
+}
+.testi-controls__arrow-btn {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  width: clamp(32px, 6.5vw, 42px);
+  height: clamp(32px, 6.5vw, 42px);
+  border-radius: 50%;
+  border: 1.5px solid rgba(11, 59, 73, 0.22);
+  background-color: #ffffff;
+  color: #0b3b49;
+  font-size: clamp(0.75rem, 0.35vw + 0.6rem, 0.875rem);
+  font-weight: 700;
+  transition: background-color 0.3s cubic-bezier(0.16, 1, 0.3, 1), color 0.3s cubic-bezier(0.16, 1, 0.3, 1), border-color 0.3s cubic-bezier(0.16, 1, 0.3, 1), transform 0.3s cubic-bezier(0.16, 1, 0.3, 1);
+}
+.testi-controls__arrow-btn:hover {
+  background-color: #e05a2b;
+  border-color: #e05a2b;
+  color: #ffffff;
+  transform: translateY(-2px);
+}
+.testi-controls__arrow-btn:active {
+  transform: scale(0.95);
+}/*# sourceMappingURL=Testimonials.css.map */

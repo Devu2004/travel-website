@@ -1,0 +1,573 @@
+@use '../../styles/variables' as *;
+@use '../../styles/mixins' as *;
+
+$expo-ease: cubic-bezier(0.16, 1, 0.3, 1);
+
+.about-page {
+  background-color: $bg-primary;
+  overflow-x: clip;
+}
+
+// ==========================================
+// 1. EDITORIAL HERO & PANORAMIC STAGE
+// ==========================================
+.about-hero {
+  padding-block: clamp(1.5rem, 3.8vw, 3.25rem) clamp(2.25rem, 5vw, 4.25rem);
+
+  &__container {
+    display: flex;
+    flex-direction: column;
+    gap: clamp(1.4rem, 3.2vw, 2.5rem);
+  }
+
+  &__top {
+    display: grid;
+    grid-template-columns: 1fr;
+    align-items: end;
+    gap: clamp(1rem, 2.8vw, 3rem);
+
+    @include respond-up(lg) {
+      grid-template-columns: minmax(0, 1.24fr) minmax(0, 0.76fr);
+    }
+  }
+
+  &__lead {
+    display: flex;
+    flex-direction: column;
+    align-items: flex-start;
+    min-width: 0;
+  }
+
+  &__eyebrow {
+    display: inline-flex;
+    align-items: center;
+    gap: 0.48rem;
+    padding: clamp(0.28rem, 0.9vw, 0.38rem) clamp(0.65rem, 1.8vw, 0.9rem);
+    border-radius: $radius-pill;
+    background-color: $color-primary-tint;
+    color: $color-primary;
+    font-family: $font-heading;
+    font-size: clamp(0.6rem, 1.1vw, 0.72rem);
+    font-weight: 700;
+    letter-spacing: 0.12em;
+    text-transform: uppercase;
+    margin-bottom: clamp(0.75rem, 1.8vw, 1.15rem);
+    max-width: 100%;
+  }
+
+  &__eyebrow-dot {
+    width: 6px;
+    height: 6px;
+    border-radius: 50%;
+    background-color: $color-accent;
+    flex-shrink: 0;
+  }
+
+  &__title {
+    display: flex;
+    flex-direction: column;
+    font-family: $font-heading;
+    font-weight: 800;
+    // Calibrated so words fit cleanly at 200px and scale into an editorial display headline
+    font-size: clamp(1.3rem, 4.2vw + 0.52rem, 3.6rem);
+    line-height: 1.07;
+    letter-spacing: -0.028em;
+    color: $color-primary;
+    width: 100%;
+  }
+
+  &__title-mask {
+    display: block;
+    overflow: hidden;
+    padding-bottom: 0.08em;
+  }
+
+  &__title-line {
+    display: block;
+
+    &--accent {
+      color: $color-accent;
+    }
+  }
+
+  &__intro {
+    font-size: $fs-body-lg;
+    line-height: 1.65;
+    color: $text-secondary;
+    max-width: 48ch;
+
+    @include respond-up(lg) {
+      padding-bottom: 0.25rem;
+    }
+  }
+
+  // Panoramic Stage + Stats Dock
+  &__stage {
+    position: relative;
+    width: 100%;
+    border-radius: clamp(14px, 2.2vw, 22px);
+    overflow: hidden;
+    background-color: $bg-surface;
+    border: 1px solid $border-light;
+    box-shadow: $shadow-lg;
+
+    @include respond-up(md) {
+      border: none;
+    }
+  }
+
+  &__media {
+    position: relative;
+    width: 100%;
+    aspect-ratio: 4 / 3;
+    overflow: hidden;
+    background-color: $color-primary-tint;
+
+    @include respond-up(sm) {
+      aspect-ratio: 16 / 9;
+    }
+
+    @include respond-up(lg) {
+      aspect-ratio: 21 / 8.5;
+      min-height: 360px;
+      max-height: 520px;
+    }
+  }
+
+  &__img {
+    width: 100%;
+    height: 100%;
+    object-fit: cover;
+    object-position: center;
+    will-change: transform;
+  }
+
+  &__scrim {
+    display: none;
+
+    @include respond-up(md) {
+      display: block;
+      position: absolute;
+      inset: 0;
+      background: linear-gradient(
+        to top,
+        rgba($bg-dark, 0.56) 0%,
+        transparent 52%
+      );
+      pointer-events: none;
+    }
+  }
+
+  // 4-Stat Architectural Strip
+  &__stats {
+    display: grid;
+    grid-template-columns: 1fr;
+    gap: 0.75rem;
+    padding: clamp(0.85rem, 2.2vw, 1.25rem);
+    background-color: $bg-surface;
+
+    @media (min-width: 260px) {
+      grid-template-columns: repeat(2, minmax(0, 1fr));
+      gap: 0.85rem 1rem;
+    }
+
+    @include respond-up(md) {
+      position: absolute;
+      left: clamp(1rem, 2.2vw, 1.75rem);
+      right: clamp(1rem, 2.2vw, 1.75rem);
+      bottom: clamp(1rem, 2.2vw, 1.75rem);
+      grid-template-columns: repeat(4, minmax(0, 1fr));
+      padding: clamp(0.85rem, 1.6vw, 1.2rem) clamp(1.1rem, 2.4vw, 1.85rem);
+      border-radius: clamp(12px, 1.8vw, 16px);
+      background-color: rgba($bg-surface, 0.94);
+      backdrop-filter: blur(12px);
+      -webkit-backdrop-filter: blur(12px);
+      box-shadow: $shadow-md;
+    }
+  }
+
+  &__stat {
+    display: flex;
+    flex-direction: column;
+    gap: 0.12rem;
+    min-width: 0;
+
+    @include respond-up(md) {
+      position: relative;
+
+      &:not(:last-child)::after {
+        content: '';
+        position: absolute;
+        right: 0.5rem;
+        top: 15%;
+        height: 70%;
+        width: 1px;
+        background-color: $border-light;
+      }
+    }
+  }
+
+  &__stat-val {
+    font-family: $font-heading;
+    font-weight: 800;
+    font-size: clamp(1.05rem, 1.9vw + 0.45rem, 1.65rem);
+    line-height: 1.15;
+    color: $color-primary;
+  }
+
+  &__stat-label {
+    font-size: $fs-xs;
+    font-weight: 500;
+    color: $text-secondary;
+  }
+}
+
+// ==========================================
+// 2. ORIGIN NARRATIVE & CORE PRINCIPLES
+// ==========================================
+.about-ethos {
+  background-color: $bg-surface;
+  padding-block: $section-py;
+  border-top: 1px solid rgba($color-primary, 0.08);
+
+  &__grid {
+    display: grid;
+    grid-template-columns: 1fr;
+    align-items: start;
+    gap: clamp(2rem, 5vw, 4.5rem);
+
+    @include respond-up(lg) {
+      grid-template-columns: minmax(0, 1fr) minmax(0, 1fr);
+    }
+  }
+
+  &__kicker {
+    display: inline-block;
+    font-family: $font-heading;
+    font-size: clamp(0.62rem, 1vw, 0.74rem);
+    font-weight: 700;
+    letter-spacing: 0.14em;
+    text-transform: uppercase;
+    color: $color-accent;
+    margin-bottom: 0.55rem;
+  }
+
+  &__story {
+    display: flex;
+    flex-direction: column;
+    align-items: flex-start;
+    min-width: 0;
+  }
+
+  &__title {
+    font-family: $font-heading;
+    font-weight: 800;
+    font-size: clamp(1.24rem, 3vw + 0.48rem, 2.5rem);
+    line-height: 1.12;
+    letter-spacing: -0.02em;
+    color: $color-primary;
+    margin-bottom: clamp(0.9rem, 2vw, 1.35rem);
+  }
+
+  &__p {
+    font-size: $fs-body;
+    line-height: 1.72;
+    color: $text-secondary;
+    max-width: 56ch;
+    margin-bottom: clamp(0.85rem, 1.8vw, 1.15rem);
+  }
+
+  &__frame {
+    width: 100%;
+    aspect-ratio: 16 / 10;
+    border-radius: clamp(14px, 2vw, 20px);
+    overflow: hidden;
+    background-color: $color-primary-tint;
+    margin-top: clamp(0.65rem, 1.6vw, 1.15rem);
+    box-shadow: $shadow-md;
+
+    @include micro-screen {
+      aspect-ratio: 4 / 3;
+    }
+  }
+
+  &__img {
+    width: 100%;
+    height: 100%;
+    object-fit: cover;
+  }
+
+  // Right Hairline-Separated Principles
+  &__principles {
+    display: flex;
+    flex-direction: column;
+    min-width: 0;
+  }
+
+  &__list-head {
+    margin-bottom: clamp(1rem, 2.4vw, 1.65rem);
+  }
+
+  &__subhead {
+    font-family: $font-heading;
+    font-weight: 700;
+    font-size: clamp(1.1rem, 2vw + 0.45rem, 1.75rem);
+    line-height: 1.2;
+    color: $color-primary;
+  }
+
+  &__list {
+    display: flex;
+    flex-direction: column;
+    border-top: 1px solid rgba($color-primary, 0.14);
+  }
+}
+
+.principle-item {
+  display: flex;
+  flex-direction: column;
+  gap: 0.4rem;
+  padding-block: clamp(1.1rem, 2.4vw, 1.65rem);
+  border-bottom: 1px solid rgba($color-primary, 0.14);
+  min-width: 0;
+
+  @media (min-width: 300px) {
+    flex-direction: row;
+    align-items: flex-start;
+    gap: clamp(0.75rem, 2vw, 1.35rem);
+  }
+
+  &__num {
+    font-family: $font-heading;
+    font-size: clamp(0.74rem, 1.1vw, 0.88rem);
+    font-weight: 800;
+    letter-spacing: 0.06em;
+    color: $color-accent;
+    flex-shrink: 0;
+    padding-top: 0.15rem;
+  }
+
+  &__body {
+    display: flex;
+    flex-direction: column;
+    gap: 0.4rem;
+    min-width: 0;
+  }
+
+  &__title {
+    font-family: $font-heading;
+    font-weight: 700;
+    font-size: clamp(1rem, 1.4vw + 0.46rem, 1.28rem);
+    line-height: 1.25;
+    color: $color-primary;
+  }
+
+  &__desc {
+    font-size: $fs-body;
+    line-height: 1.65;
+    color: $text-secondary;
+  }
+}
+
+// ==========================================
+// 3. HOW WE CRAFT EVERY TRIP & CTA BAND
+// ==========================================
+.about-process {
+  background-color: $bg-primary;
+  padding-block: $section-py;
+  border-top: 1px solid rgba($color-primary, 0.08);
+
+  &__header {
+    display: flex;
+    flex-direction: column;
+    align-items: flex-start;
+    margin-bottom: clamp(1.5rem, 3.2vw, 2.5rem);
+  }
+
+  &__eyebrow {
+    display: inline-flex;
+    align-items: center;
+    gap: 0.48rem;
+    padding: clamp(0.28rem, 0.9vw, 0.38rem) clamp(0.65rem, 1.8vw, 0.9rem);
+    border-radius: $radius-pill;
+    background-color: $color-primary-tint;
+    color: $color-primary;
+    font-family: $font-heading;
+    font-size: clamp(0.6rem, 1.1vw, 0.72rem);
+    font-weight: 700;
+    letter-spacing: 0.12em;
+    text-transform: uppercase;
+    margin-bottom: clamp(0.65rem, 1.5vw, 0.95rem);
+  }
+
+  &__eyebrow-dot {
+    width: 6px;
+    height: 6px;
+    border-radius: 50%;
+    background-color: $color-accent;
+    flex-shrink: 0;
+  }
+
+  &__title {
+    font-family: $font-heading;
+    font-weight: 800;
+    font-size: clamp(1.24rem, 3.2vw + 0.48rem, 2.65rem);
+    line-height: 1.1;
+    letter-spacing: -0.025em;
+    color: $color-primary;
+  }
+
+  &__grid {
+    display: grid;
+    grid-template-columns: 1fr;
+    gap: clamp(0.95rem, 2vw, 1.5rem);
+
+    @include respond-up(md) {
+      grid-template-columns: repeat(3, minmax(0, 1fr));
+    }
+  }
+}
+
+.step-card {
+  display: flex;
+  flex-direction: column;
+  gap: 0.55rem;
+  padding: clamp(1rem, 2.4vw, 1.75rem);
+  border-radius: clamp(14px, 2vw, 20px);
+  background-color: $bg-surface;
+  border: 1px solid $border-light;
+  min-width: 0;
+  transition:
+    transform 0.4s $expo-ease,
+    box-shadow 0.4s $expo-ease,
+    border-color 0.4s $expo-ease;
+
+  &:hover {
+    transform: translateY(-4px);
+    border-color: rgba($color-primary, 0.22);
+    box-shadow: $shadow-md;
+  }
+
+  &__tag {
+    font-family: $font-heading;
+    font-size: clamp(0.64rem, 1vw, 0.74rem);
+    font-weight: 800;
+    letter-spacing: 0.12em;
+    text-transform: uppercase;
+    color: $color-accent;
+  }
+
+  &__title {
+    font-family: $font-heading;
+    font-weight: 700;
+    font-size: clamp(1.02rem, 1.3vw + 0.48rem, 1.32rem);
+    line-height: 1.25;
+    color: $color-primary;
+  }
+
+  &__desc {
+    font-size: $fs-sm;
+    line-height: 1.62;
+    color: $text-secondary;
+  }
+}
+
+// Editorial Action Band
+.about-cta {
+  margin-top: clamp(2rem, 4.5vw, 3.5rem);
+  padding: clamp(1.25rem, 3.2vw, 2.5rem);
+  border-radius: clamp(16px, 2.2vw, 22px);
+  background-color: $bg-surface;
+  border: 1px solid $border-light;
+  box-shadow: $shadow-sm;
+  display: flex;
+  flex-direction: column;
+  align-items: flex-start;
+  justify-content: space-between;
+  gap: clamp(1.1rem, 2.5vw, 2rem);
+
+  @include respond-up(lg) {
+    flex-direction: row;
+    align-items: center;
+  }
+
+  &__copy {
+    display: flex;
+    flex-direction: column;
+    gap: 0.4rem;
+    min-width: 0;
+  }
+
+  &__title {
+    font-family: $font-heading;
+    font-weight: 800;
+    font-size: clamp(1.15rem, 2.2vw + 0.48rem, 1.85rem);
+    line-height: 1.2;
+    color: $color-primary;
+  }
+
+  &__sub {
+    font-size: $fs-body;
+    line-height: 1.55;
+    color: $text-secondary;
+    max-width: 50ch;
+  }
+
+  &__actions {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: center;
+    gap: clamp(0.55rem, 1.4vw, 0.85rem);
+    width: 100%;
+
+    @include respond-up(lg) {
+      width: auto;
+      flex-shrink: 0;
+    }
+  }
+
+  &__btn {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    gap: 0.45rem;
+    padding: clamp(0.65rem, 1.6vw, 0.88rem) clamp(1.1rem, 2.4vw, 1.65rem);
+    border-radius: $radius-pill;
+    font-family: $font-heading;
+    font-size: $fs-sm;
+    font-weight: 600;
+    line-height: 1.2;
+    transition:
+      transform 0.35s $expo-ease,
+      background-color 0.35s $expo-ease,
+      border-color 0.35s $expo-ease;
+
+    @media (max-width: 289px) {
+      width: 100%;
+      white-space: normal;
+    }
+
+    &--primary {
+      background-color: $color-accent;
+      color: #ffffff;
+      box-shadow: 0 10px 24px -6px rgba($color-accent, 0.4);
+
+      &:hover {
+        background-color: $color-accent-hover;
+        transform: translateY(-2px);
+      }
+    }
+
+    &--outline {
+      border: 1.5px solid rgba($color-primary, 0.22);
+      background-color: $bg-primary;
+      color: $color-primary;
+
+      &:hover {
+        border-color: $color-primary;
+        background-color: $color-primary-tint;
+        transform: translateY(-2px);
+      }
+    }
+  }
+}

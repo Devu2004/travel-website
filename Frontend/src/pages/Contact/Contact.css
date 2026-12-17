@@ -1,0 +1,458 @@
+.contact-page {
+  background-color: #faf9f6;
+  overflow-x: clip;
+}
+
+.contact-hero {
+  padding-block: clamp(1.5rem, 3.8vw, 3.25rem) clamp(1.5rem, 3.2vw, 2.5rem);
+}
+.contact-hero__top {
+  display: grid;
+  grid-template-columns: 1fr;
+  align-items: end;
+  gap: clamp(1rem, 2.8vw, 3rem);
+}
+@media (min-width: 1024px) {
+  .contact-hero__top {
+    grid-template-columns: minmax(0, 1.24fr) minmax(0, 0.76fr);
+  }
+}
+.contact-hero__lead {
+  display: flex;
+  flex-direction: column;
+  align-items: flex-start;
+  min-width: 0;
+}
+.contact-hero__eyebrow {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.48rem;
+  padding: clamp(0.28rem, 0.9vw, 0.38rem) clamp(0.65rem, 1.8vw, 0.9rem);
+  border-radius: 9999px;
+  background-color: #ebf4f6;
+  color: #0b3b49;
+  font-family: "Plus Jakarta Sans", -apple-system, BlinkMacSystemFont, sans-serif;
+  font-size: clamp(0.6rem, 1.1vw, 0.72rem);
+  font-weight: 700;
+  letter-spacing: 0.12em;
+  text-transform: uppercase;
+  margin-bottom: clamp(0.75rem, 1.8vw, 1.15rem);
+  max-width: 100%;
+}
+.contact-hero__eyebrow-dot {
+  width: 6px;
+  height: 6px;
+  border-radius: 50%;
+  background-color: #e05a2b;
+  flex-shrink: 0;
+}
+.contact-hero__title {
+  display: flex;
+  flex-direction: column;
+  font-family: "Plus Jakarta Sans", -apple-system, BlinkMacSystemFont, sans-serif;
+  font-weight: 800;
+  font-size: clamp(1.3rem, 4.2vw + 0.52rem, 3.55rem);
+  line-height: 1.07;
+  letter-spacing: -0.028em;
+  color: #0b3b49;
+  width: 100%;
+}
+.contact-hero__title-mask {
+  display: block;
+  overflow: hidden;
+  padding-bottom: 0.08em;
+}
+.contact-hero__title-line {
+  display: block;
+}
+.contact-hero__title-line--accent {
+  color: #e05a2b;
+}
+.contact-hero__subtitle {
+  font-size: clamp(0.9rem, 0.8vw + 0.65rem, 1.125rem);
+  line-height: 1.65;
+  color: #4b5563;
+  max-width: 48ch;
+}
+@media (min-width: 1024px) {
+  .contact-hero__subtitle {
+    padding-bottom: 0.25rem;
+  }
+}
+
+.contact-main {
+  background-color: #ffffff;
+  padding-block: clamp(2.5rem, 5.5vw, 5rem);
+  border-top: 1px solid rgba(11, 59, 73, 0.08);
+}
+.contact-main__grid {
+  display: grid;
+  grid-template-columns: 1fr;
+  align-items: start;
+  gap: clamp(1.5rem, 3.5vw, 3rem);
+}
+@media (min-width: 1024px) {
+  .contact-main__grid {
+    grid-template-columns: minmax(0, 1.25fr) minmax(0, 0.75fr);
+  }
+}
+
+.contact-form-card {
+  background-color: #faf9f6;
+  border: 1px solid #e5e7eb;
+  border-radius: clamp(16px, 2.2vw, 24px);
+  padding: clamp(1rem, 3.2vw, 2.5rem);
+  min-width: 0;
+}
+
+.contact-form {
+  display: flex;
+  flex-direction: column;
+  gap: clamp(1.15rem, 2.6vw, 1.75rem);
+}
+.contact-form__group {
+  display: flex;
+  flex-direction: column;
+  gap: 0.65rem;
+}
+.contact-form__label {
+  font-family: "Plus Jakarta Sans", -apple-system, BlinkMacSystemFont, sans-serif;
+  font-size: clamp(0.68rem, 0.25vw + 0.55rem, 0.75rem);
+  font-weight: 800;
+  letter-spacing: 0.1em;
+  text-transform: uppercase;
+  color: #0b3b49;
+}
+.contact-form__pills {
+  display: flex;
+  flex-wrap: wrap;
+  gap: clamp(0.35rem, 1vw, 0.55rem);
+}
+.contact-form__fields {
+  display: grid;
+  grid-template-columns: 1fr;
+  gap: clamp(0.85rem, 2vw, 1.25rem);
+}
+@media (min-width: 480px) {
+  .contact-form__fields {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+  }
+}
+.contact-form__actions {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: clamp(0.6rem, 1.5vw, 0.95rem);
+  padding-top: 0.35rem;
+}
+.contact-form__submit, .contact-form__whatsapp {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 0.45rem;
+  padding: clamp(0.7rem, 1.6vw, 0.92rem) clamp(1.15rem, 2.4vw, 1.75rem);
+  border-radius: 9999px;
+  font-family: "Plus Jakarta Sans", -apple-system, BlinkMacSystemFont, sans-serif;
+  font-size: clamp(0.75rem, 0.35vw + 0.6rem, 0.875rem);
+  font-weight: 600;
+  line-height: 1.2;
+  transition: background-color 0.3s cubic-bezier(0.16, 1, 0.3, 1), border-color 0.3s cubic-bezier(0.16, 1, 0.3, 1), transform 0.3s cubic-bezier(0.16, 1, 0.3, 1), box-shadow 0.3s cubic-bezier(0.16, 1, 0.3, 1);
+}
+@media (max-width: 320px) {
+  .contact-form__submit, .contact-form__whatsapp {
+    width: 100%;
+    white-space: normal;
+  }
+}
+.contact-form__submit {
+  background-color: #e05a2b;
+  color: #ffffff;
+  box-shadow: 0 10px 24px -6px rgba(224, 90, 43, 0.42);
+}
+.contact-form__submit:hover {
+  background-color: #c94a1e;
+  transform: translateY(-2px);
+}
+.contact-form__whatsapp {
+  border: 1.5px solid rgba(11, 59, 73, 0.24);
+  background-color: #ffffff;
+  color: #0b3b49;
+}
+.contact-form__whatsapp:hover {
+  border-color: #0b3b49;
+  background-color: #ebf4f6;
+  transform: translateY(-2px);
+}
+
+.contact-pill {
+  position: relative;
+  padding: clamp(0.45rem, 1vw, 0.6rem) clamp(0.75rem, 1.6vw, 1.1rem);
+  border-radius: 9999px;
+  border: 1px solid #e5e7eb;
+  background-color: #ffffff;
+  font-family: "Plus Jakarta Sans", -apple-system, BlinkMacSystemFont, sans-serif;
+  font-size: clamp(0.7rem, 1.05vw, 0.82rem);
+  font-weight: 600;
+  color: #4b5563;
+  transition: color 0.3s cubic-bezier(0.16, 1, 0.3, 1), border-color 0.3s cubic-bezier(0.16, 1, 0.3, 1);
+}
+.contact-pill:hover {
+  border-color: rgba(11, 59, 73, 0.3);
+  color: #0b3b49;
+}
+.contact-pill--active {
+  color: #ffffff;
+  border-color: #0b3b49;
+}
+.contact-pill--active:hover {
+  color: #ffffff;
+}
+.contact-pill__bg {
+  position: absolute;
+  inset: 0;
+  border-radius: inherit;
+  background-color: #0b3b49;
+  z-index: 0;
+}
+.contact-pill__text {
+  position: relative;
+  z-index: 1;
+}
+
+.field {
+  display: flex;
+  flex-direction: column;
+  gap: 0.38rem;
+  min-width: 0;
+}
+.field__label {
+  font-family: "Plus Jakarta Sans", -apple-system, BlinkMacSystemFont, sans-serif;
+  font-size: clamp(0.68rem, 0.25vw + 0.55rem, 0.75rem);
+  font-weight: 700;
+  color: #0b3b49;
+}
+.field__input {
+  width: 100%;
+  min-width: 0;
+  padding: clamp(0.62rem, 1.4vw, 0.82rem) clamp(0.75rem, 1.6vw, 1rem);
+  border-radius: 12px;
+  border: 1.5px solid #e5e7eb;
+  background-color: #ffffff;
+  font-size: clamp(0.75rem, 0.35vw + 0.6rem, 0.875rem);
+  color: #111827;
+  transition: border-color 0.25s cubic-bezier(0.16, 1, 0.3, 1), box-shadow 0.25s cubic-bezier(0.16, 1, 0.3, 1);
+}
+.field__input::-moz-placeholder {
+  color: rgba(75, 85, 99, 0.65);
+}
+.field__input::placeholder {
+  color: rgba(75, 85, 99, 0.65);
+}
+.field__input:focus {
+  outline: none;
+  border-color: #0b3b49;
+  box-shadow: 0 0 0 3px rgba(11, 59, 73, 0.1);
+}
+.field__input--error {
+  border-color: #e05a2b;
+}
+.field__select {
+  cursor: pointer;
+}
+.field__textarea {
+  resize: vertical;
+  min-height: 92px;
+}
+.field__error {
+  font-size: 0.7rem;
+  font-weight: 600;
+  color: #e05a2b;
+}
+
+.contact-success {
+  display: flex;
+  flex-direction: column;
+  align-items: flex-start;
+  gap: clamp(0.85rem, 2vw, 1.25rem);
+  padding-block: clamp(0.5rem, 1.5vw, 1.25rem);
+}
+.contact-success__badge {
+  padding: 0.3rem 0.75rem;
+  border-radius: 9999px;
+  background-color: #ebf4f6;
+  color: #0b3b49;
+  font-family: "Plus Jakarta Sans", -apple-system, BlinkMacSystemFont, sans-serif;
+  font-size: clamp(0.68rem, 0.25vw + 0.55rem, 0.75rem);
+  font-weight: 700;
+  letter-spacing: 0.1em;
+  text-transform: uppercase;
+}
+.contact-success__title {
+  font-family: "Plus Jakarta Sans", -apple-system, BlinkMacSystemFont, sans-serif;
+  font-weight: 800;
+  font-size: clamp(1.18rem, 2.4vw + 0.45rem, 1.95rem);
+  line-height: 1.2;
+  color: #0b3b49;
+}
+.contact-success__desc {
+  font-size: clamp(0.82rem, 0.5vw + 0.65rem, 1rem);
+  line-height: 1.65;
+  color: #4b5563;
+  max-width: 52ch;
+}
+.contact-success__desc strong {
+  color: #111827;
+}
+.contact-success__actions {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 0.65rem;
+  margin-top: 0.35rem;
+  width: 100%;
+}
+.contact-success__btn {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 0.45rem;
+  padding: 0.72rem 1.45rem;
+  border-radius: 9999px;
+  font-family: "Plus Jakarta Sans", -apple-system, BlinkMacSystemFont, sans-serif;
+  font-size: clamp(0.75rem, 0.35vw + 0.6rem, 0.875rem);
+  font-weight: 600;
+  transition: background-color 0.3s cubic-bezier(0.16, 1, 0.3, 1), transform 0.3s cubic-bezier(0.16, 1, 0.3, 1);
+}
+@media (max-width: 320px) {
+  .contact-success__btn {
+    width: 100%;
+    white-space: normal;
+  }
+}
+.contact-success__btn--primary {
+  background-color: #e05a2b;
+  color: #ffffff;
+}
+.contact-success__btn--primary:hover {
+  background-color: #c94a1e;
+  transform: translateY(-2px);
+}
+.contact-success__btn--outline {
+  border: 1.5px solid rgba(11, 59, 73, 0.24);
+  background-color: #ffffff;
+  color: #0b3b49;
+}
+.contact-success__btn--outline:hover {
+  border-color: #0b3b49;
+}
+
+.concierge-card {
+  display: flex;
+  flex-direction: column;
+  gap: clamp(1.25rem, 2.8vw, 1.85rem);
+  padding: clamp(1.1rem, 2.8vw, 2.15rem);
+  border-radius: clamp(16px, 2.2vw, 24px);
+  background-color: #072630;
+  color: #f9fafb;
+  min-width: 0;
+}
+.concierge-card__top {
+  display: flex;
+  flex-direction: column;
+  gap: 0.45rem;
+}
+.concierge-card__kicker {
+  font-family: "Plus Jakarta Sans", -apple-system, BlinkMacSystemFont, sans-serif;
+  font-size: clamp(0.6rem, 1vw, 0.72rem);
+  font-weight: 700;
+  letter-spacing: 0.14em;
+  text-transform: uppercase;
+  color: #ffd6c4;
+}
+.concierge-card__title {
+  font-family: "Plus Jakarta Sans", -apple-system, BlinkMacSystemFont, sans-serif;
+  font-weight: 800;
+  font-size: clamp(1.1rem, 1.9vw + 0.45rem, 1.65rem);
+  line-height: 1.2;
+  color: #ffffff;
+}
+.concierge-card__sub {
+  font-size: clamp(0.75rem, 0.35vw + 0.6rem, 0.875rem);
+  line-height: 1.6;
+  color: #cbd5e1;
+}
+.concierge-card__channels {
+  display: flex;
+  flex-direction: column;
+  gap: 0.9rem;
+  padding-block: 1.15rem;
+  border-top: 1px solid rgba(255, 255, 255, 0.14);
+  border-bottom: 1px solid rgba(255, 255, 255, 0.14);
+}
+.concierge-card__next {
+  display: flex;
+  flex-direction: column;
+  gap: 0.75rem;
+}
+.concierge-card__next-title {
+  font-family: "Plus Jakarta Sans", -apple-system, BlinkMacSystemFont, sans-serif;
+  font-size: clamp(0.68rem, 0.25vw + 0.55rem, 0.75rem);
+  font-weight: 700;
+  letter-spacing: 0.12em;
+  text-transform: uppercase;
+  color: rgba(255, 255, 255, 0.62);
+}
+.concierge-card__list {
+  display: flex;
+  flex-direction: column;
+  gap: 0.65rem;
+}
+.concierge-card__list li {
+  display: flex;
+  align-items: flex-start;
+  gap: 0.6rem;
+  font-size: clamp(0.75rem, 0.35vw + 0.6rem, 0.875rem);
+  line-height: 1.5;
+  color: rgba(255, 255, 255, 0.88);
+}
+.concierge-card__num {
+  font-family: "Plus Jakarta Sans", -apple-system, BlinkMacSystemFont, sans-serif;
+  font-size: clamp(0.68rem, 0.25vw + 0.55rem, 0.75rem);
+  font-weight: 800;
+  color: #ffd6c4;
+  flex-shrink: 0;
+  padding-top: 0.12rem;
+}
+
+.channel-item {
+  display: flex;
+  flex-direction: column;
+  gap: 0.15rem;
+  min-width: 0;
+}
+.channel-item__label {
+  font-size: 0.65rem;
+  font-weight: 600;
+  letter-spacing: 0.1em;
+  text-transform: uppercase;
+  color: rgba(255, 255, 255, 0.54);
+}
+.channel-item__val {
+  font-family: "Plus Jakarta Sans", -apple-system, BlinkMacSystemFont, sans-serif;
+  font-size: clamp(0.92rem, 1.3vw + 0.45rem, 1.12rem);
+  font-weight: 700;
+  color: #ffffff;
+  transition: color 0.25s cubic-bezier(0.16, 1, 0.3, 1);
+}
+.channel-item__val:hover {
+  color: #ffd6c4;
+}
+.channel-item__val--email {
+  overflow-wrap: anywhere;
+  word-break: break-word;
+}
+.channel-item__text {
+  font-size: clamp(0.75rem, 0.35vw + 0.6rem, 0.875rem);
+  line-height: 1.5;
+  color: #cbd5e1;
+}/*# sourceMappingURL=Contact.css.map */

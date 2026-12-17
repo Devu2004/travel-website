@@ -1,0 +1,233 @@
+.story {
+  position: relative;
+  background-color: #faf9f6;
+  padding-block: clamp(2.5rem, 6vw, 5.5rem);
+  overflow-x: clip;
+}
+.story__grid {
+  display: grid;
+  grid-template-columns: 1fr;
+  align-items: center;
+  gap: clamp(1.75rem, 5vw, 4.5rem);
+}
+@media (min-width: 1024px) {
+  .story__grid {
+    grid-template-columns: minmax(0, 0.94fr) minmax(0, 1.06fr);
+  }
+}
+.story__visual {
+  width: 100%;
+  min-width: 0;
+}
+.story__frame {
+  position: relative;
+  width: 100%;
+  aspect-ratio: 4/4.6;
+  max-height: 620px;
+  border-radius: clamp(14px, 2.2vw, 22px);
+  overflow: hidden;
+  background-color: #ebf4f6;
+  box-shadow: 0 20px 40px -10px rgba(11, 59, 73, 0.16);
+}
+@media (max-width: 359px) {
+  .story__frame {
+    aspect-ratio: 1/1.12;
+  }
+}
+.story__img {
+  width: 100%;
+  height: 100%;
+  -o-object-fit: cover;
+     object-fit: cover;
+  -o-object-position: center;
+     object-position: center;
+  will-change: transform;
+}
+.story__scrim {
+  position: absolute;
+  inset: 0;
+  background: linear-gradient(to top, rgba(7, 38, 48, 0.68) 0%, rgba(7, 38, 48, 0.1) 45%, transparent 100%);
+  pointer-events: none;
+}
+.story__note {
+  position: absolute;
+  left: clamp(0.75rem, 2.2vw, 1.5rem);
+  right: clamp(0.75rem, 2.2vw, 1.5rem);
+  bottom: clamp(0.75rem, 2.2vw, 1.5rem);
+  display: flex;
+  flex-direction: column;
+  gap: 0.2rem;
+  color: #ffffff;
+}
+.story__note-year {
+  font-family: "Plus Jakarta Sans", -apple-system, BlinkMacSystemFont, sans-serif;
+  font-size: clamp(0.6rem, 1.1vw, 0.72rem);
+  font-weight: 700;
+  letter-spacing: 0.18em;
+  color: #ffd6c4;
+}
+.story__note-text {
+  font-family: "Plus Jakarta Sans", -apple-system, BlinkMacSystemFont, sans-serif;
+  font-size: clamp(0.78rem, 1.4vw, 0.98rem);
+  font-weight: 600;
+  line-height: 1.35;
+  color: rgba(255, 255, 255, 0.94);
+}
+.story__content {
+  display: flex;
+  flex-direction: column;
+  align-items: flex-start;
+  min-width: 0;
+}
+.story__eyebrow {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.48rem;
+  padding: clamp(0.28rem, 0.9vw, 0.38rem) clamp(0.65rem, 1.8vw, 0.9rem);
+  border-radius: 9999px;
+  background-color: #ebf4f6;
+  color: #0b3b49;
+  font-family: "Plus Jakarta Sans", -apple-system, BlinkMacSystemFont, sans-serif;
+  font-size: clamp(0.6rem, 1.1vw, 0.72rem);
+  font-weight: 700;
+  letter-spacing: 0.12em;
+  text-transform: uppercase;
+  margin-bottom: clamp(0.85rem, 2vw, 1.25rem);
+  max-width: 100%;
+}
+.story__eyebrow-dot {
+  width: 6px;
+  height: 6px;
+  border-radius: 50%;
+  background-color: #e05a2b;
+  flex-shrink: 0;
+}
+.story__title {
+  display: flex;
+  flex-direction: column;
+  font-family: "Plus Jakarta Sans", -apple-system, BlinkMacSystemFont, sans-serif;
+  font-weight: 800;
+  font-size: clamp(1.26rem, 3.6vw + 0.52rem, 3rem);
+  line-height: 1.1;
+  letter-spacing: -0.025em;
+  color: #0b3b49;
+  margin-bottom: clamp(0.9rem, 2.2vw, 1.45rem);
+  width: 100%;
+}
+.story__title-mask {
+  display: block;
+  overflow: hidden;
+  padding-bottom: 0.08em;
+}
+.story__title-line {
+  display: block;
+}
+.story__title-line--accent {
+  color: #e05a2b;
+}
+.story__lead {
+  font-family: "Plus Jakarta Sans", -apple-system, BlinkMacSystemFont, sans-serif;
+  font-size: clamp(0.9rem, 0.9vw + 0.62rem, 1.18rem);
+  font-weight: 600;
+  line-height: 1.55;
+  color: #111827;
+  max-width: 52ch;
+  margin-bottom: clamp(0.7rem, 1.8vw, 1.05rem);
+}
+.story__body {
+  font-size: clamp(0.82rem, 0.5vw + 0.65rem, 1rem);
+  line-height: 1.72;
+  color: #4b5563;
+  max-width: 56ch;
+  margin-bottom: clamp(1.35rem, 3vw, 2.1rem);
+}
+.story__pillars {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(min(100%, 190px), 1fr));
+  gap: clamp(1rem, 2.5vw, 1.75rem);
+  width: 100%;
+  padding-block: clamp(1rem, 2.4vw, 1.45rem);
+  border-top: 1px solid rgba(11, 59, 73, 0.12);
+  border-bottom: 1px solid rgba(11, 59, 73, 0.12);
+  margin-bottom: clamp(1.4rem, 3.2vw, 2.25rem);
+}
+.story__pillar {
+  display: flex;
+  flex-direction: column;
+  gap: 0.35rem;
+  min-width: 0;
+}
+.story__pillar-head {
+  display: flex;
+  align-items: baseline;
+  gap: 0.45rem;
+}
+.story__pillar-num {
+  font-family: "Plus Jakarta Sans", -apple-system, BlinkMacSystemFont, sans-serif;
+  font-size: clamp(0.68rem, 0.25vw + 0.55rem, 0.75rem);
+  font-weight: 800;
+  color: #e05a2b;
+  flex-shrink: 0;
+}
+.story__pillar-title {
+  font-family: "Plus Jakarta Sans", -apple-system, BlinkMacSystemFont, sans-serif;
+  font-size: clamp(0.95rem, 1.2vw + 0.45rem, 1.2rem);
+  font-weight: 700;
+  color: #0b3b49;
+}
+.story__pillar-desc {
+  font-size: clamp(0.75rem, 0.35vw + 0.6rem, 0.875rem);
+  line-height: 1.55;
+  color: #4b5563;
+}
+.story__actions {
+  width: 100%;
+  display: flex;
+  align-items: center;
+}
+.story__cta {
+  position: relative;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 0.55rem;
+  overflow: hidden;
+  padding: clamp(0.68rem, 1.7vw, 0.92rem) clamp(1.15rem, 2.6vw, 1.85rem);
+  border-radius: 9999px;
+  background-color: #0b3b49;
+  color: #ffffff;
+  font-family: "Plus Jakarta Sans", -apple-system, BlinkMacSystemFont, sans-serif;
+  font-size: clamp(0.75rem, 0.35vw + 0.6rem, 0.875rem);
+  font-weight: 600;
+  line-height: 1.2;
+  box-shadow: 0 10px 24px -8px rgba(11, 59, 73, 0.36);
+  transition: transform 0.35s cubic-bezier(0.16, 1, 0.3, 1), box-shadow 0.35s cubic-bezier(0.16, 1, 0.3, 1);
+}
+@media (max-width: 359px) {
+  .story__cta {
+    width: 100%;
+    white-space: normal;
+  }
+}
+.story__cta-fill {
+  position: absolute;
+  inset: 0;
+  background-color: #e05a2b;
+  transform: translateY(102%);
+  transition: transform 0.42s cubic-bezier(0.16, 1, 0.3, 1);
+}
+.story__cta-text, .story__cta-arrow {
+  position: relative;
+  z-index: 1;
+  transition: transform 0.35s cubic-bezier(0.16, 1, 0.3, 1);
+}
+.story__cta:hover {
+  transform: translateY(-2px);
+  box-shadow: 0 14px 28px -8px rgba(224, 90, 43, 0.42);
+}
+.story__cta:hover .story__cta-fill {
+  transform: translateY(0%);
+}
+.story__cta:hover .story__cta-arrow {
+  transform: translate(2px, -2px);
+}/*# sourceMappingURL=Story.css.map */

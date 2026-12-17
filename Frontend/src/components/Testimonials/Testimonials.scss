@@ -1,0 +1,372 @@
+@use '../../styles/variables' as *;
+@use '../../styles/mixins' as *;
+
+$expo-ease: cubic-bezier(0.16, 1, 0.3, 1);
+
+.testi-sec {
+  position: relative;
+  background-color: $bg-surface;
+  padding-block: $section-py;
+  border-top: 1px solid rgba($color-primary, 0.08);
+  overflow-x: clip;
+
+  &__container {
+    display: flex;
+    flex-direction: column;
+    gap: clamp(1.5rem, 3.5vw, 2.75rem);
+  }
+
+  // ==========================================
+  // TOP HEADER & VERIFIED RATING SUMMARY
+  // ==========================================
+  &__header {
+    display: flex;
+    flex-direction: column;
+    align-items: flex-start;
+    justify-content: space-between;
+    gap: clamp(1rem, 2.4vw, 1.75rem);
+
+    @include respond-up(lg) {
+      flex-direction: row;
+      align-items: flex-end;
+    }
+  }
+
+  &__heading-block {
+    display: flex;
+    flex-direction: column;
+    align-items: flex-start;
+    min-width: 0;
+  }
+
+  &__eyebrow {
+    display: inline-flex;
+    align-items: center;
+    gap: 0.48rem;
+    padding: clamp(0.28rem, 0.9vw, 0.38rem) clamp(0.65rem, 1.8vw, 0.9rem);
+    border-radius: $radius-pill;
+    background-color: $color-primary-tint;
+    color: $color-primary;
+    font-family: $font-heading;
+    font-size: clamp(0.6rem, 1.1vw, 0.72rem);
+    font-weight: 700;
+    letter-spacing: 0.12em;
+    text-transform: uppercase;
+    margin-bottom: clamp(0.65rem, 1.5vw, 0.95rem);
+    max-width: 100%;
+  }
+
+  &__eyebrow-dot {
+    width: 6px;
+    height: 6px;
+    border-radius: 50%;
+    background-color: $color-accent;
+    flex-shrink: 0;
+  }
+
+  &__title {
+    display: flex;
+    flex-direction: column;
+    font-family: $font-heading;
+    font-weight: 800;
+    font-size: clamp(1.26rem, 3.4vw + 0.52rem, 2.95rem);
+    line-height: 1.08;
+    letter-spacing: -0.025em;
+    color: $color-primary;
+    width: 100%;
+  }
+
+  &__title-mask {
+    display: block;
+    overflow: hidden;
+    padding-bottom: 0.08em;
+  }
+
+  &__title-line {
+    display: block;
+
+    &--accent {
+      color: $color-accent;
+    }
+  }
+
+  &__summary-badge {
+    display: inline-flex;
+    flex-wrap: wrap;
+    align-items: center;
+    gap: 0.45rem 0.65rem;
+    padding: clamp(0.45rem, 1.2vw, 0.65rem) clamp(0.75rem, 1.8vw, 1.15rem);
+    border-radius: clamp(12px, 2vw, $radius-pill);
+    background-color: $bg-primary;
+    border: 1px solid $border-light;
+    max-width: 100%;
+  }
+
+  &__stars {
+    color: $color-gold;
+    font-size: clamp(0.75rem, 1.1vw, 0.9rem);
+    letter-spacing: 0.08em;
+    line-height: 1;
+  }
+
+  &__score {
+    font-family: $font-heading;
+    font-size: clamp(0.68rem, 1vw, 0.8rem);
+    font-weight: 700;
+    color: $color-primary;
+  }
+
+  // ==========================================
+  // SPLIT EDITORIAL SPOTLIGHT STAGE
+  // ==========================================
+  &__stage {
+    width: 100%;
+  }
+}
+
+.testi-stage {
+  display: grid;
+  grid-template-columns: 1fr;
+  background-color: $bg-primary;
+  border: 1px solid $border-light;
+  border-radius: clamp(16px, 2.2vw, 24px);
+  overflow: hidden;
+  box-shadow: $shadow-md;
+
+  @include respond-up(lg) {
+    grid-template-columns: minmax(0, 0.86fr) minmax(0, 1.14fr);
+    min-height: 440px;
+  }
+
+  // Left Visual Memory Frame
+  &__media {
+    position: relative;
+    width: 100%;
+    aspect-ratio: 16 / 10;
+    overflow: hidden;
+    background-color: $bg-dark;
+
+    @include micro-screen {
+      aspect-ratio: 4 / 3;
+    }
+
+    @include respond-up(lg) {
+      aspect-ratio: auto;
+      height: 100%;
+    }
+  }
+
+  &__img {
+    position: absolute;
+    inset: 0;
+    width: 100%;
+    height: 100%;
+    object-fit: cover;
+    object-position: center;
+  }
+
+  &__scrim {
+    position: absolute;
+    inset: 0;
+    background: linear-gradient(
+      to top,
+      rgba($bg-dark, 0.72) 0%,
+      transparent 55%
+    );
+    pointer-events: none;
+  }
+
+  &__trip-tag {
+    position: absolute;
+    left: clamp(0.65rem, 1.8vw, 1.35rem);
+    right: clamp(0.65rem, 1.8vw, 1.35rem);
+    bottom: clamp(0.65rem, 1.8vw, 1.35rem);
+    display: inline-flex;
+    align-items: center;
+    gap: 0.45rem;
+    padding: clamp(0.38rem, 1vw, 0.55rem) clamp(0.65rem, 1.5vw, 0.95rem);
+    border-radius: clamp(10px, 1.5vw, $radius-pill);
+    background-color: rgba($bg-dark, 0.72);
+    border: 1px solid rgba(255, 255, 255, 0.16);
+    backdrop-filter: blur(10px);
+    -webkit-backdrop-filter: blur(10px);
+    color: #ffffff;
+    font-family: $font-heading;
+    font-size: clamp(0.62rem, 1vw, 0.76rem);
+    font-weight: 600;
+    width: fit-content;
+    max-width: calc(100% - clamp(1.3rem, 3.6vw, 2.7rem));
+  }
+
+  &__trip-dot {
+    width: 6px;
+    height: 6px;
+    border-radius: 50%;
+    background-color: $color-accent;
+    flex-shrink: 0;
+  }
+
+  // Right Quote & Attribution Column
+  &__content {
+    display: flex;
+    flex-direction: column;
+    justify-content: space-between;
+    gap: clamp(1.25rem, 3vw, 2.25rem);
+    padding: clamp(1rem, 3.2vw, 2.75rem);
+    min-width: 0;
+  }
+
+  &__quote-wrap {
+    display: flex;
+    flex-direction: column;
+    gap: clamp(0.35rem, 1vw, 0.65rem);
+    min-width: 0;
+  }
+
+  &__mark {
+    font-family: $font-heading;
+    font-weight: 800;
+    font-size: clamp(2.2rem, 4.5vw, 3.75rem);
+    line-height: 0.75;
+    color: $color-accent;
+    user-select: none;
+  }
+
+  &__story {
+    display: flex;
+    flex-direction: column;
+    gap: clamp(1rem, 2.2vw, 1.5rem);
+  }
+
+  &__quote {
+    font-family: $font-heading;
+    font-weight: 600;
+    font-size: clamp(0.95rem, 1.4vw + 0.52rem, 1.48rem);
+    line-height: 1.48;
+    letter-spacing: -0.015em;
+    color: $color-primary;
+  }
+
+  &__author-row {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 0.75rem;
+  }
+
+  &__author-info {
+    display: flex;
+    flex-direction: column;
+    gap: 0.15rem;
+    min-width: 0;
+  }
+
+  &__author {
+    font-family: $font-heading;
+    font-weight: 800;
+    font-size: clamp(0.88rem, 1.2vw + 0.45rem, 1.1rem);
+    color: $text-primary;
+  }
+
+  &__location {
+    font-size: $fs-xs;
+    font-weight: 500;
+    color: $text-secondary;
+  }
+}
+
+// ==========================================
+// INTERACTIVE CHAPTER SWITCHER & ARROWS (200px Safe)
+// ==========================================
+.testi-controls {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: space-between;
+  gap: 0.75rem;
+  padding-top: clamp(0.85rem, 2vw, 1.25rem);
+  border-top: 1px solid $border-light;
+
+  &__chapters {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: center;
+    gap: clamp(0.3rem, 0.9vw, 0.45rem);
+  }
+
+  &__tab {
+    position: relative;
+    @include flex-center;
+    width: clamp(30px, 6vw, 38px);
+    height: clamp(30px, 6vw, 38px);
+    border-radius: 50%;
+    border: 1px solid rgba($color-primary, 0.18);
+    background-color: $bg-surface;
+    color: $text-secondary;
+    font-family: $font-heading;
+    font-size: clamp(0.64rem, 1vw, 0.75rem);
+    font-weight: 700;
+    transition: color 0.3s $expo-ease, border-color 0.3s $expo-ease;
+
+    &:hover {
+      border-color: $color-primary;
+      color: $color-primary;
+    }
+
+    &--active {
+      color: #ffffff;
+      border-color: $color-primary;
+
+      &:hover {
+        color: #ffffff;
+      }
+    }
+  }
+
+  &__tab-bg {
+    position: absolute;
+    inset: 0;
+    border-radius: 50%;
+    background-color: $color-primary;
+    z-index: 0;
+  }
+
+  &__tab-num {
+    position: relative;
+    z-index: 1;
+  }
+
+  &__arrows {
+    display: flex;
+    align-items: center;
+    gap: 0.45rem;
+  }
+
+  &__arrow-btn {
+    @include flex-center;
+    width: clamp(32px, 6.5vw, 42px);
+    height: clamp(32px, 6.5vw, 42px);
+    border-radius: 50%;
+    border: 1.5px solid rgba($color-primary, 0.22);
+    background-color: $bg-surface;
+    color: $color-primary;
+    font-size: $fs-sm;
+    font-weight: 700;
+    transition:
+      background-color 0.3s $expo-ease,
+      color 0.3s $expo-ease,
+      border-color 0.3s $expo-ease,
+      transform 0.3s $expo-ease;
+
+    &:hover {
+      background-color: $color-accent;
+      border-color: $color-accent;
+      color: #ffffff;
+      transform: translateY(-2px);
+    }
+
+    &:active {
+      transform: scale(0.95);
+    }
+  }
+}
